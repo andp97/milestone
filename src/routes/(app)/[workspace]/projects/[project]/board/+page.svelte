@@ -1,0 +1,85 @@
+<script lang="ts">
+	import KanbanBoard from '$lib/components/board/KanbanBoard.svelte';
+	import Dialog from '$lib/components/ui/Dialog.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import Input from '$lib/components/ui/Input.svelte';
+	import { invalidateAll } from '$app/navigation';
+
+	let { data } = $props();
+
+	let tasks = $state(data.tasks);
+	$effect(() => { tasks = data.tasks; });
+
+	let showCreateDialog = $state(false);
+	let createStatus = $state('BACKLOG');
+	let creating = $state(false);
+
+	async function handleMove(taskId: string, newStatus: string, newPosition: number) {
+		// Optimistic update
+		tasks = tasks.map((t) =>
+			t.id === taskId ? { ...t, status: newStatus as typeof t.status, position: newPosition } : t
+		);
+
+		await fetch(`/api/tasks/${taskId}`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ status: newStatus, position: newPosition })
+		});
+	}
+
+	function handleCreateOpen(status: string) {
+		createStatus = status;
+		showCreateDialog = true;
+	}
+
+	async function handleCreate(e: SubmitEvent) {
+		e.preventDefault();
+		const fd = new FormData(e.currentTarget as HTMLFormElement);
+		const title = fd.get('title')?.toString().trim();
+		if (!title) return;
+		creating = true;
+
+		const res = await fetch('/api/tasks', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				projectId: data.project.id,
+				title,
+				status: createStatus
+			})
+		});
+
+		if (res.ok) {
+			showCreateDialog = false;
+			await invalidateAll();
+		}
+		creating = false;
+	}
+</script>
+
+<svelte:head>
+	<title>Board - {data.project.name} - Milestone</title>
+</svelte:head>
+
+<KanbanBoard
+	{tasks}
+	workspaceSlug={data.workspace.slug}
+	projectSlug={data.project.slug}
+	onmove={handleMove}
+	oncreate={handleCreateOpen}
+/>
+
+<Dialog bind:open={showCreateDialog} onclose={() => {}} title="New Task">
+	<form onsubmit={handleCreate} class="space-y-4">
+		<Input
+			label="Title"
+			name="title"
+			placeholder="Task title..."
+			autofocus
+		/>
+		<div class="flex justify-end gap-2">
+			<Button variant="secondary" onclick={() => (showCreateDialog = false)}>Cancel</Button>
+			<Button type="submit" loading={creating}>Create</Button>
+		</div>
+	</form>
+</Dialog>

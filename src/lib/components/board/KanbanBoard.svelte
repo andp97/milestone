@@ -1,0 +1,50 @@
+<script lang="ts">
+	import KanbanColumn from './KanbanColumn.svelte';
+	import { TASK_STATUS_ORDER, TASK_STATUS_LABELS, STATUS_COLORS } from '$lib/utils/constants.js';
+
+	interface TaskData {
+		id: string;
+		title: string;
+		status: string;
+		priority: string;
+		position: number;
+		assignee?: { id: string; name: string; avatar: string | null } | null;
+		labels?: { label: { id: string; name: string; color: string } }[];
+	}
+
+	interface Props {
+		tasks: TaskData[];
+		workspaceSlug: string;
+		projectSlug: string;
+		onmove: (taskId: string, newStatus: string, newPosition: number) => void;
+		oncreate: (status: string) => void;
+	}
+
+	let { tasks, workspaceSlug, projectSlug, onmove, oncreate }: Props = $props();
+
+	let columns = $derived(
+		TASK_STATUS_ORDER.map((status) => ({
+			status,
+			label: TASK_STATUS_LABELS[status],
+			color: STATUS_COLORS[status],
+			tasks: tasks
+				.filter((t) => t.status === status)
+				.sort((a, b) => a.position - b.position)
+		}))
+	);
+</script>
+
+<div class="flex gap-4 p-6 overflow-x-auto h-full">
+	{#each columns as column (column.status)}
+		<KanbanColumn
+			status={column.status}
+			label={column.label}
+			color={column.color}
+			tasks={column.tasks}
+			{workspaceSlug}
+			{projectSlug}
+			{onmove}
+			oncreate={() => oncreate(column.status)}
+		/>
+	{/each}
+</div>

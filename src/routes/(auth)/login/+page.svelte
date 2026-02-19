@@ -1,0 +1,38 @@
+<script lang="ts">
+	import { enhance } from '$app/forms';
+	import Button from '$lib/components/ui/Button.svelte';
+	import Input from '$lib/components/ui/Input.svelte';
+
+	let { form } = $props();
+	let loading = $state(false);
+</script>
+
+<svelte:head>
+	<title>Login - Milestone</title>
+</svelte:head>
+
+<div class="min-h-screen flex items-center justify-center px-4">
+	<div class="w-full max-w-sm space-y-8">
+		<div class="text-center">
+			<h1 class="text-2xl font-bold text-gray-100">Welcome back</h1>
+			<p class="mt-2 text-sm text-gray-400">Sign in to your account</p>
+		</div>
+
+		<form method="POST" use:enhance={() => { loading = true; return async ({ update }) => { loading = false; await update(); }; }} class="space-y-4">
+			{#if form?.error}
+				<div class="rounded bg-red-500/10 border border-red-500/20 px-4 py-3 text-sm text-red-400">
+					{form.error}
+				</div>
+			{/if}
+
+			<Input label="Email" name="email" type="email" required autocomplete="email" value={form?.email ?? ''} />
+			<Input label="Password" name="password" type="password" required autocomplete="current-password" />
+
+			<Button type="submit" class="w-full" {loading}>Sign in</Button>
+		</form>
+
+		<p class="text-center text-sm text-gray-400">
+			Don't have an account? <a href="/register" class="text-primary-400 hover:text-primary-300">Register</a>
+		</p>
+	</div>
+</div>
