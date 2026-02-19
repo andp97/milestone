@@ -3,7 +3,9 @@
 	import StatusBadge from './StatusBadge.svelte';
 	import PriorityIcon from './PriorityIcon.svelte';
 	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
+	import Timer from '$lib/components/time/Timer.svelte';
+	import TimeEntryForm from '$lib/components/time/TimeEntryForm.svelte';
+	import TimeEntrySummary from '$lib/components/time/TimeEntrySummary.svelte';
 	import { TASK_STATUS_LABELS, TASK_PRIORITY_LABELS } from '$lib/utils/constants.js';
 	import { formatDate, formatDuration } from '$lib/utils/dates.js';
 	import { renderMarkdown } from '$lib/utils/markdown.js';
@@ -13,17 +15,31 @@
 		members: any[];
 		milestones: any[];
 		labels: any[];
+		timeEntries: any[];
 		totalTime: number;
+		currentUserId: string;
 		canEdit: boolean;
 		onupdate: (field: string, value: any) => void;
 		children: Snippet;
 	}
 
-	let { task, members, milestones, labels, totalTime, canEdit, onupdate, children }: Props = $props();
+	let {
+		task,
+		members,
+		milestones,
+		labels,
+		timeEntries,
+		totalTime,
+		currentUserId,
+		canEdit,
+		onupdate,
+		children
+	}: Props = $props();
 
 	let editing = $state(false);
 	let editTitle = $state(task.title);
 	let editDescription = $state(task.description || '');
+	let showLogForm = $state(false);
 
 	$effect(() => {
 		editTitle = task.title;
@@ -84,7 +100,29 @@
 			{/if}
 		</div>
 
-		<!-- Slot for comments -->
+		<!-- Time Tracking -->
+		<div class="space-y-3">
+			<div class="flex items-center justify-between">
+				<h3 class="text-sm font-medium text-gray-400">Time Tracking</h3>
+				<div class="flex items-center gap-2">
+					<Timer taskId={task.id} taskTitle={task.title} />
+					<button
+						onclick={() => (showLogForm = !showLogForm)}
+						class="text-xs text-gray-500 hover:text-gray-300 transition-colors"
+					>
+						{showLogForm ? 'Cancel' : '+ Log time'}
+					</button>
+				</div>
+			</div>
+
+			{#if showLogForm}
+				<TimeEntryForm taskId={task.id} onlogged={() => (showLogForm = false)} />
+			{/if}
+
+			<TimeEntrySummary entries={timeEntries} {totalTime} {currentUserId} />
+		</div>
+
+		<!-- Comments slot -->
 		{@render children()}
 	</div>
 
@@ -175,10 +213,10 @@
 				{/if}
 			</div>
 
-			<!-- Time -->
+			<!-- Time tracked (total summary in sidebar) -->
 			<div>
 				<label class="block text-xs font-medium text-gray-500 mb-1">Time tracked</label>
-				<span class="text-sm text-gray-300">{totalTime > 0 ? formatDuration(totalTime) : 'None'}</span>
+				<span class="text-sm font-mono text-gray-300">{totalTime > 0 ? formatDuration(totalTime) : 'None'}</span>
 			</div>
 
 			<!-- Created -->

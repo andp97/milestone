@@ -2,6 +2,7 @@
 	import TaskDetailPanel from '$lib/components/task/TaskDetailPanel.svelte';
 	import CommentThread from '$lib/components/comment/CommentThread.svelte';
 	import { invalidateAll } from '$app/navigation';
+
 	let { data } = $props();
 
 	const canEdit = $derived(data.projectRole === 'ADMIN' || data.projectRole === 'EDITOR');
@@ -26,7 +27,9 @@
 		members={data.members}
 		milestones={data.milestones}
 		labels={data.labels}
+		timeEntries={data.task.timeEntries}
 		totalTime={data.totalTime}
+		currentUserId={data.user.id}
 		{canEdit}
 		onupdate={handleUpdate}
 	>
