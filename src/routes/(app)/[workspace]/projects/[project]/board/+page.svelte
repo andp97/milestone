@@ -69,7 +69,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <svelte:head>
-	<title>Board - {data.project.name} - Milestone</title>
+	<title>Board - {data.project.name} - MileStone 🥌</title>
 </svelte:head>
 
 <KanbanBoard

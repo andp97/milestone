@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>Create Workspace - Milestone</title>
+	<title>Create Workspace - MileStone 🥌</title>
 </svelte:head>
 
 <div class="min-h-screen flex items-center justify-center px-4">

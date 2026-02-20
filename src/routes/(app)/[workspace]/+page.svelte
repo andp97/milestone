@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.workspace.name} - Milestone</title>
+	<title>{data.workspace.name} - MileStone 🥌</title>
 </svelte:head>
 
 <div class="p-8">

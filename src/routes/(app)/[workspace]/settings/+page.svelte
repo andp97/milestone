@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>Settings - {data.workspace.name} - Milestone</title>
+	<title>Settings - {data.workspace.name} - MileStone 🥌</title>
 </svelte:head>
 
 <div class="max-w-2xl mx-auto p-8 space-y-8">

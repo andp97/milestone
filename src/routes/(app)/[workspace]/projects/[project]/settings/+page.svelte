@@ -24,7 +24,7 @@
 </script>
 
 <svelte:head>
-	<title>Settings - {data.project.name} - Milestone</title>
+	<title>Settings - {data.project.name} - MileStone 🥌</title>
 </svelte:head>
 
 <div class="max-w-2xl mx-auto p-8 space-y-8">

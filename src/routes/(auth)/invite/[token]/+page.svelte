@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Accept Invitation - Milestone</title>
+	<title>Accept Invitation - MileStone 🥌</title>
 </svelte:head>
 
 <div class="min-h-screen flex items-center justify-center px-4">

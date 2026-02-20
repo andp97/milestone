@@ -48,7 +48,7 @@
 {/snippet}
 
 <svelte:head>
-	<title>List - {data.project.name} - Milestone</title>
+	<title>List - {data.project.name} - MileStone 🥌</title>
 </svelte:head>
 
 <div class="p-6">

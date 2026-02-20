@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-	<title>Milestones - {data.project.name} - Milestone</title>
+	<title>Milestones - {data.project.name} - MileStone 🥌</title>
 </svelte:head>
 
 <div class="p-6 max-w-3xl mx-auto">

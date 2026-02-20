@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>Milestone</title>
+	<title>MileStone 🥌</title>
 </svelte:head>
 
 {@render children()}

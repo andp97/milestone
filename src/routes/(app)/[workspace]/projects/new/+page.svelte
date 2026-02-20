@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>New Project - Milestone</title>
+	<title>New Project - MileStone 🥌</title>
 </svelte:head>
 
 <div class="max-w-md mx-auto p-8">
