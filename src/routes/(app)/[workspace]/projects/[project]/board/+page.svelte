@@ -36,6 +36,7 @@
 		const tag = (e.target as HTMLElement).tagName;
 		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement).isContentEditable) return;
 		if (e.key === 'c' && !e.metaKey && !e.ctrlKey) {
+			e.preventDefault();
 			handleCreateOpen('BACKLOG');
 		}
 	}
