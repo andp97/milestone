@@ -13,7 +13,39 @@
 		else url.searchParams.delete(key);
 		goto(url.toString(), { replaceState: true, invalidateAll: true });
 	}
+
+	function setSort(col: string) {
+		const url = new URL($page.url);
+		if (data.filters.sort === col) {
+			url.searchParams.set('dir', data.filters.dir === 'asc' ? 'desc' : 'asc');
+		} else {
+			url.searchParams.set('sort', col);
+			url.searchParams.set('dir', 'asc');
+		}
+		goto(url.toString(), { replaceState: true, invalidateAll: true });
+	}
+
+	function sortDir(col: string): 'asc' | 'desc' | null {
+		return data.filters.sort === col ? (data.filters.dir as 'asc' | 'desc') : null;
+	}
 </script>
+
+{#snippet sortIcon(col: string)}
+	{@const dir = sortDir(col)}
+	{#if dir === 'asc'}
+		<svg class="h-3 w-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+		</svg>
+	{:else if dir === 'desc'}
+		<svg class="h-3 w-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+		</svg>
+	{:else}
+		<svg class="h-3 w-3 flex-shrink-0 opacity-0 group-hover:opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+		</svg>
+	{/if}
+{/snippet}
 
 <svelte:head>
 	<title>List - {data.project.name} - Milestone</title>
@@ -51,22 +83,68 @@
 		</Select>
 	</div>
 
-	<!-- Task list -->
+	<!-- Task table -->
 	<div class="rounded-lg border border-gray-800 overflow-hidden">
-		<div class="flex items-center gap-4 px-4 py-2 bg-gray-900 border-b border-gray-800 text-xs font-medium text-gray-500 uppercase tracking-wider">
-			<span class="w-4"></span>
-			<span class="w-24">Status</span>
-			<span class="flex-1">Title</span>
-			<span class="w-20">Assignee</span>
-		</div>
-		{#each data.tasks as task (task.id)}
-			<TaskRow
-				{task}
-				href="/{data.workspace.slug}/projects/{data.project.slug}/tasks/{task.id}"
-			/>
-		{/each}
-		{#if data.tasks.length === 0}
-			<div class="px-4 py-8 text-center text-gray-500">No tasks found</div>
-		{/if}
+		<table class="w-full border-collapse">
+			<thead>
+				<tr class="bg-gray-900 border-b border-gray-800">
+					<th class="px-3 py-2 w-8">
+						<button
+							onclick={() => setSort('priority')}
+							class="group flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors {sortDir('priority') ? 'text-gray-200' : 'text-gray-500 hover:text-gray-300'}"
+							title="Sort by priority"
+						>
+							<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+							</svg>
+							{@render sortIcon('priority')}
+						</button>
+					</th>
+					<th class="px-3 py-2 w-32 text-left">
+						<button
+							onclick={() => setSort('status')}
+							class="group flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors {sortDir('status') ? 'text-gray-200' : 'text-gray-500 hover:text-gray-300'}"
+						>
+							Status
+							{@render sortIcon('status')}
+						</button>
+					</th>
+					<th class="px-3 py-2 text-left">
+						<button
+							onclick={() => setSort('title')}
+							class="group flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors {sortDir('title') ? 'text-gray-200' : 'text-gray-500 hover:text-gray-300'}"
+						>
+							Title
+							{@render sortIcon('title')}
+						</button>
+					</th>
+					<th class="px-3 py-2 w-32 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Labels</th>
+					<th class="px-3 py-2 w-32 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Milestone</th>
+					<th class="px-3 py-2 w-28 text-left">
+						<button
+							onclick={() => setSort('createdAt')}
+							class="group flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors {sortDir('createdAt') ? 'text-gray-200' : 'text-gray-500 hover:text-gray-300'}"
+						>
+							Created
+							{@render sortIcon('createdAt')}
+						</button>
+					</th>
+					<th class="px-3 py-2 w-10"></th>
+				</tr>
+			</thead>
+			<tbody>
+				{#each data.tasks as task (task.id)}
+					<TaskRow
+						{task}
+						href="/{data.workspace.slug}/projects/{data.project.slug}/tasks/{task.id}"
+					/>
+				{/each}
+				{#if data.tasks.length === 0}
+					<tr>
+						<td colspan="7" class="px-4 py-8 text-center text-gray-500">No tasks found</td>
+					</tr>
+				{/if}
+			</tbody>
+		</table>
 	</div>
 </div>
