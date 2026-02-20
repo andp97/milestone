@@ -35,7 +35,7 @@
 			{task.title}
 		</a>
 	</td>
-	<td class="px-3 py-2.5 w-32">
+	<td class="hidden sm:table-cell px-3 py-2.5 w-32">
 		{#if task.labels && task.labels.length > 0}
 			<div class="flex gap-1 items-center">
 				{#each task.labels.slice(0, 3) as tl}
@@ -44,7 +44,7 @@
 			</div>
 		{/if}
 	</td>
-	<td class="px-3 py-2.5 w-32 text-xs text-gray-500 truncate">
+	<td class="hidden sm:table-cell px-3 py-2.5 w-32 text-xs text-gray-500 truncate">
 		{task.milestone?.name ?? ''}
 	</td>
 	<td class="px-3 py-2.5 w-28 text-xs text-gray-400">

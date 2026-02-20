@@ -51,7 +51,7 @@
 	<title>List - {data.project.name} - MileStone 🥌</title>
 </svelte:head>
 
-<div class="p-6">
+<div class="p-3 sm:p-6">
 	<!-- Filters -->
 	<div class="flex flex-wrap gap-3 mb-4">
 		<Select value={data.filters.status || ''} onchange={(e) => setFilter('status', e.currentTarget.value)}>
@@ -84,7 +84,7 @@
 	</div>
 
 	<!-- Task table -->
-	<div class="rounded-lg border border-gray-800 overflow-hidden">
+	<div class="rounded-lg border border-gray-800 overflow-x-auto">
 		<table class="w-full border-collapse">
 			<thead>
 				<tr class="bg-gray-900 border-b border-gray-800">
@@ -118,8 +118,8 @@
 							{@render sortIcon('title')}
 						</button>
 					</th>
-					<th class="px-3 py-2 w-32 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Labels</th>
-					<th class="px-3 py-2 w-32 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Milestone</th>
+					<th class="hidden sm:table-cell px-3 py-2 w-32 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Labels</th>
+					<th class="hidden sm:table-cell px-3 py-2 w-32 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Milestone</th>
 					<th class="px-3 py-2 w-28 text-left">
 						<button
 							onclick={() => setSort('createdAt')}

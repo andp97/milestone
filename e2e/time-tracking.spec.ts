@@ -60,7 +60,7 @@ test.describe('Time Tracking', () => {
 		// Fill hours and zero out minutes
 		await page.locator('[name="hours"]').fill('1');
 		await page.locator('[name="minutes"]').fill('0');
-		await page.locator('[name="description"]').fill('Initial work');
+		await page.getByRole('textbox', { name: 'Description (optional)' }).fill('Initial work');
 		await page.getByRole('button', { name: 'Log time' }).click();
 
 		// Entry should appear — 1h 0m format (shown in entry row, total, and sidebar)

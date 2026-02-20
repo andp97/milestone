@@ -21,7 +21,7 @@
 	<title>{data.task.title} - {data.project.name} - MileStone 🥌</title>
 </svelte:head>
 
-<div class="p-6 max-w-5xl mx-auto">
+<div class="p-4 sm:p-6 max-w-5xl mx-auto">
 	<TaskDetailPanel
 		task={data.task}
 		members={data.members}

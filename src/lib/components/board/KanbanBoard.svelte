@@ -34,7 +34,7 @@
 	);
 </script>
 
-<div class="flex gap-4 p-6 overflow-x-auto h-full">
+<div class="flex gap-3 sm:gap-4 p-3 sm:p-6 overflow-x-auto h-full">
 	{#each columns as column (column.status)}
 		<KanbanColumn
 			status={column.status}
