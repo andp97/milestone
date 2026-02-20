@@ -13,7 +13,8 @@
 
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
-		const fd = new FormData(e.currentTarget as HTMLFormElement);
+		const form = e.currentTarget as HTMLFormElement;
+		const fd = new FormData(form);
 		const hours = Number(fd.get('hours')) || 0;
 		const minutes = Number(fd.get('minutes')) || 0;
 		const duration = hours * 3600 + minutes * 60;
@@ -31,7 +32,6 @@
 			})
 		});
 
-		(e.currentTarget as HTMLFormElement).reset();
 		submitting = false;
 		onlogged?.();
 		await invalidateAll();

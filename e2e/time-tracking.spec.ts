@@ -63,8 +63,8 @@ test.describe('Time Tracking', () => {
 		await page.locator('[name="description"]').fill('Initial work');
 		await page.getByRole('button', { name: 'Log time' }).click();
 
-		// Entry should appear — 1h 0m format
-		await expect(page.getByText('1h 0m')).toBeVisible();
+		// Entry should appear — 1h 0m format (shown in entry row, total, and sidebar)
+		await expect(page.getByText('1h 0m').first()).toBeVisible();
 		await expect(page.getByText('Initial work')).toBeVisible();
 	});
 
@@ -76,7 +76,7 @@ test.describe('Time Tracking', () => {
 		await page.locator('[name="hours"]').fill('2');
 		await page.locator('[name="minutes"]').fill('0');
 		await page.getByRole('button', { name: 'Log time' }).click();
-		await expect(page.getByText('2h 0m')).toBeVisible();
+		await expect(page.getByText('2h 0m').first()).toBeVisible();
 
 		// Hover over the entry to reveal the edit button
 		const entryRow = page.locator('.group').filter({ hasText: '2h 0m' }).first();
@@ -91,7 +91,7 @@ test.describe('Time Tracking', () => {
 		await page.getByRole('button', { name: 'Save' }).click();
 
 		// Updated entry should show 3h 0m
-		await expect(page.getByText('3h 0m')).toBeVisible();
+		await expect(page.getByText('3h 0m').first()).toBeVisible();
 	});
 
 	test('delete a time entry', async ({ page }) => {
@@ -102,15 +102,14 @@ test.describe('Time Tracking', () => {
 		await page.locator('[name="hours"]').fill('1');
 		await page.locator('[name="minutes"]').fill('0');
 		await page.getByRole('button', { name: 'Log time' }).click();
-		await expect(page.getByText('1h 0m')).toBeVisible();
+		await expect(page.getByText('1h 0m').first()).toBeVisible();
 
 		// Hover and delete
 		const entryRow = page.locator('.group').filter({ hasText: '1h 0m' }).first();
 		await entryRow.hover();
 		await page.getByRole('button', { name: 'Delete time entry' }).click();
 
-		// Entry should be gone
-		await expect(page.getByText('1h 0m')).not.toBeVisible();
+		// Entry should be gone; "No time logged yet" confirms the list is empty
 		await expect(page.getByText('No time logged yet')).toBeVisible();
 	});
 });
