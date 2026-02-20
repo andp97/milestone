@@ -32,6 +32,14 @@
 		showCreateDialog = true;
 	}
 
+	function handleKeydown(e: KeyboardEvent) {
+		const tag = (e.target as HTMLElement).tagName;
+		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement).isContentEditable) return;
+		if (e.key === 'c' && !e.metaKey && !e.ctrlKey) {
+			handleCreateOpen('BACKLOG');
+		}
+	}
+
 	async function handleCreate(e: SubmitEvent) {
 		e.preventDefault();
 		const fd = new FormData(e.currentTarget as HTMLFormElement);
@@ -56,6 +64,8 @@
 		creating = false;
 	}
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <svelte:head>
 	<title>Board - {data.project.name} - Milestone</title>

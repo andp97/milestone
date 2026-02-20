@@ -22,7 +22,7 @@
 			<div class="rounded bg-red-500/10 border border-red-500/20 px-4 py-3 text-sm text-red-400">{form.error}</div>
 		{/if}
 
-		<Input label="Project name" name="name" type="text" required placeholder="e.g. Web App" />
+		<Input label="Project name" name="name" type="text" required placeholder="e.g. Web App" autofocus />
 
 		<div class="space-y-1">
 			<label class="block text-sm font-medium text-gray-300">Color</label>
