@@ -25,7 +25,7 @@
 				</div>
 			{/if}
 
-			<Input label="Email" name="email" type="email" required autocomplete="email" value={form?.email ?? ''} />
+			<Input label="Email" name="email" type="email" required autocomplete="email" value={form?.email ?? ''} autofocus />
 			<Input label="Password" name="password" type="password" required autocomplete="current-password" />
 
 			<Button type="submit" class="w-full" {loading}>Sign in</Button>

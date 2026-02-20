@@ -34,14 +34,14 @@
 		{#if form?.error}
 			<div class="text-sm text-red-400">{form.error}</div>
 		{/if}
-		<Input label="Name" name="name" required />
+		<Input label="Name" name="name" required autofocus />
 		<div class="space-y-1">
 			<label class="block text-sm font-medium text-gray-300">Description</label>
 			<textarea name="description" class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-gray-200 focus:border-primary-500 focus:outline-none" rows="3"></textarea>
 		</div>
 		<Input label="Target date" name="targetDate" type="date" />
 		<div class="flex justify-end gap-2">
-			<Button variant="secondary" onclick={() => (showCreate = false)}>Cancel</Button>
+			<Button type="button" variant="secondary" onclick={() => (showCreate = false)}>Cancel</Button>
 			<Button type="submit">Create</Button>
 		</div>
 	</form>

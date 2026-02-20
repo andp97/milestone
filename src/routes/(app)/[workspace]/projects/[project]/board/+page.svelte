@@ -89,7 +89,7 @@
 			autofocus
 		/>
 		<div class="flex justify-end gap-2">
-			<Button variant="secondary" onclick={() => (showCreateDialog = false)}>Cancel</Button>
+			<Button type="button" variant="secondary" onclick={() => (showCreateDialog = false)}>Cancel</Button>
 			<Button type="submit" loading={creating}>Create</Button>
 		</div>
 	</form>

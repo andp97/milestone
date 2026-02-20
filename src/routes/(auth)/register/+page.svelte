@@ -25,7 +25,7 @@
 				</div>
 			{/if}
 
-			<Input label="Name" name="name" type="text" required autocomplete="name" value={form?.name ?? ''} />
+			<Input label="Name" name="name" type="text" required autocomplete="name" value={form?.name ?? ''} autofocus />
 			<Input label="Email" name="email" type="email" required autocomplete="email" value={form?.email ?? ''} />
 			<Input label="Password" name="password" type="password" required autocomplete="new-password" placeholder="At least 8 characters" />
 

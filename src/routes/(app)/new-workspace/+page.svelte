@@ -25,7 +25,7 @@
 				</div>
 			{/if}
 
-			<Input label="Workspace name" name="name" type="text" required placeholder="e.g. My Team" />
+			<Input label="Workspace name" name="name" type="text" required placeholder="e.g. My Team" autofocus />
 
 			<Button type="submit" class="w-full" {loading}>Create workspace</Button>
 		</form>
