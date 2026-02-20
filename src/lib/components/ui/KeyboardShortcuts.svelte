@@ -17,6 +17,7 @@
 			shortcuts: [
 				{ keys: ['?'], description: 'Show keyboard shortcuts' },
 				{ keys: ['Cmd', 'K'], description: 'Open command palette' },
+				{ keys: ['N'], description: 'New project' },
 				{ keys: ['Esc'], description: 'Close dialog / cancel' }
 			]
 		},
@@ -30,7 +31,7 @@
 		{
 			title: 'Board',
 			shortcuts: [
-				{ keys: ['C'], description: 'Create new task' }
+				{ keys: ['T'], description: 'Create new task' }
 			]
 		},
 		{

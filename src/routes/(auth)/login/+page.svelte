@@ -33,6 +33,10 @@
 			<Input label="Email" name="email" type="email" required autocomplete="email" value={form?.email ?? ''} autofocus />
 			<Input label="Password" name="password" type="password" required autocomplete="current-password" />
 
+			<div class="text-right -mt-2">
+				<a href="/forgot-password" class="text-xs text-gray-500 hover:text-gray-300 transition-colors">Forgot password?</a>
+			</div>
+
 			<Button type="submit" class="w-full" {loading}>Sign in</Button>
 		</form>
 

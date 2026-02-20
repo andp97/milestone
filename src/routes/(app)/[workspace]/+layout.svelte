@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import Sidebar from '$lib/components/layout/Sidebar.svelte';
 	import CommandPalette from '$lib/components/layout/CommandPalette.svelte';
 	import KeyboardShortcuts from '$lib/components/ui/KeyboardShortcuts.svelte';
@@ -20,6 +21,10 @@
 		}
 		if (e.key === '?' && !e.metaKey && !e.ctrlKey && !isEditable) {
 			showShortcuts = !showShortcuts;
+		}
+		if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !isEditable) {
+			e.preventDefault();
+			goto(`/${data.workspace.slug}/projects/new`);
 		}
 	}
 </script>
@@ -47,7 +52,7 @@
 	/>
 	<div class="flex-1 flex flex-col overflow-hidden min-w-0">
 		<!-- Top bar -->
-		<div class="flex items-center gap-2 px-3 py-1 border-b border-gray-800 bg-gray-950 min-h-[36px]">
+		<div class="flex items-center gap-2 px-4 py-2 border-b border-gray-800 bg-gray-950 min-h-[48px]">
 			<!-- Hamburger — mobile only -->
 			<button
 				class="md:hidden p-1 rounded text-gray-400 hover:text-gray-200 hover:bg-gray-800 transition-colors"

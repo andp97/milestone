@@ -16,14 +16,15 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions           Session[]
-  workspaceMembers   WorkspaceMember[]
-  projectMembers     ProjectMember[]
-  assignedTasks      Task[]            @relation("TaskAssignee")
-  createdTasks       Task[]            @relation("TaskCreator")
-  timeEntries        TimeEntry[]
-  comments           Comment[]
-  commentReactions   CommentReaction[]
+  sessions             Session[]
+  workspaceMembers     WorkspaceMember[]
+  projectMembers       ProjectMember[]
+  assignedTasks        Task[]            @relation("TaskAssignee")
+  createdTasks         Task[]            @relation("TaskCreator")
+  timeEntries          TimeEntry[]
+  comments             Comment[]
+  commentReactions     CommentReaction[]
+  passwordResetTokens  PasswordResetToken[]
 }
 
 model Session {
@@ -258,6 +259,16 @@ model CommentReaction {
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([commentId, userId, emoji])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Invitation {

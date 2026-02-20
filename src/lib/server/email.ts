@@ -16,6 +16,17 @@ export async function sendEmail(to: string, subject: string, html: string) {
 	});
 }
 
+export async function sendPasswordResetEmail(email: string, token: string) {
+	const url = `${env.BASE_URL}/reset-password/${token}`;
+	await sendEmail(
+		email,
+		'Reset your MileStone password',
+		`<p>You requested a password reset for your MileStone account.</p>
+		<p><a href="${url}">Reset Password</a></p>
+		<p>This link expires in 1 hour. If you didn't request this, you can ignore this email.</p>`
+	);
+}
+
 export async function sendInvitationEmail(email: string, inviterName: string, projectName: string, token: string) {
 	const url = `${env.BASE_URL}/invite/${token}`;
 	await sendEmail(
