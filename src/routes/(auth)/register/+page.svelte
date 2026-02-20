@@ -14,10 +14,11 @@
 <div class="min-h-screen flex items-center justify-center px-4">
 	<div class="w-full max-w-sm space-y-8">
 		<div class="text-center">
-			<div class="flex items-center justify-center gap-2 mb-6">
+			<div class="flex items-center justify-center gap-2">
 				<span class="text-4xl leading-none">🥌</span>
 				<span class="text-2xl font-bold text-gray-100">MileStone</span>
 			</div>
+			<p class="mt-1 mb-6 text-sm italic text-primary-400">Hit every milestone.</p>
 			<h1 class="text-xl font-semibold text-gray-100">Create an account</h1>
 			<p class="mt-1 text-sm text-gray-400">Get started with MileStone</p>
 		</div>
