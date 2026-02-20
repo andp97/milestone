@@ -5,12 +5,26 @@
 
 	let { open = $bindable() }: Props = $props();
 
+	function handleKeydown(e: KeyboardEvent) {
+		if (open && e.key === 'Escape') {
+			open = false;
+		}
+	}
+
 	const sections = [
 		{
 			title: 'Navigation',
 			shortcuts: [
 				{ keys: ['?'], description: 'Show keyboard shortcuts' },
+				{ keys: ['Cmd', 'K'], description: 'Open command palette' },
 				{ keys: ['Esc'], description: 'Close dialog / cancel' }
+			]
+		},
+		{
+			title: 'Command palette',
+			shortcuts: [
+				{ keys: ['↑', '↓'], description: 'Navigate results' },
+				{ keys: ['Enter'], description: 'Select result' }
 			]
 		},
 		{
@@ -22,27 +36,27 @@
 		{
 			title: 'Comments',
 			shortcuts: [
-				{ keys: ['Ctrl', 'Enter'], description: 'Submit comment' },
-				{ keys: ['Cmd', 'Enter'], description: 'Submit comment (Mac)' }
+				{ keys: ['Cmd', 'Enter'], description: 'Submit comment' }
 			]
 		},
 		{
 			title: 'Forms',
 			shortcuts: [
-				{ keys: ['Enter'], description: 'Submit form / confirm' },
-				{ keys: ['Tab'], description: 'Move to next field' },
-				{ keys: ['Shift', 'Tab'], description: 'Move to previous field' }
+				{ keys: ['Enter'], description: 'Submit / confirm' },
+				{ keys: ['Tab'], description: 'Next field' },
+				{ keys: ['Shift', 'Tab'], description: 'Previous field' }
 			]
 		}
 	];
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 {#if open}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
 		class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
 		onclick={() => (open = false)}
-		onkeydown={(e) => e.key === 'Escape' && (open = false)}
 	>
 		<div
 			role="dialog"
