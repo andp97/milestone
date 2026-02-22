@@ -8,10 +8,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev              # Start dev server
 pnpm build            # Production build
 pnpm check            # Svelte type checking
+pnpm check:watch      # Type checking in watch mode
 pnpm db:migrate       # Run Prisma migrations (dev)
 pnpm db:generate      # Regenerate Prisma client after schema changes
+pnpm db:push          # Push schema without migration (prototyping only)
 pnpm db:seed          # Seed database
 pnpm test:e2e         # Run Playwright e2e tests
+pnpm test:e2e:ui      # Run Playwright tests with UI
 ```
 
 Always use **pnpm**, not npm.
@@ -63,6 +66,15 @@ Tasks have a `position Float` field. Fractional indexing: new position = `(prevP
 
 **Markdown** — Render user content with `renderMarkdown()` from `src/lib/utils/markdown.ts` (uses `marked` + `isomorphic-dompurify`).
 
+## CI / Dependabot
+
+`.github/workflows/ci.yml` runs on every push and PR to `main`:
+- **typecheck** — `pnpm prisma generate` + `pnpm check`
+- **e2e** — PostgreSQL service container + `pnpm test:e2e`
+- **docker-build** — builds `docker/Dockerfile` with GHA layer cache (no push)
+
+`.github/dependabot.yml` runs weekly on Monday for `npm` (grouped by svelte/prisma/tailwind), `docker` (`/docker`), and `github-actions`.
+
 ## Environment
 
 Copy `.env.example` to `.env`. Key vars:
@@ -71,4 +83,4 @@ Copy `.env.example` to `.env`. Key vars:
 - `BASE_URL` — Used in email links (e.g., `http://localhost:5173`)
 - `SMTP_HOST/PORT/USER/PASS/FROM` — Nodemailer config
 
-For local dev, `docker-compose up` starts PostgreSQL (port 5432) and Mailpit (SMTP on 1025, web UI on 8025).
+For local dev, `docker compose -f docker/docker-compose.yml up` starts PostgreSQL (port 5432) and Mailpit (SMTP on 1025, web UI on 8025). A production template is in `.env.prod.example`.
