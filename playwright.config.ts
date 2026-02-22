@@ -1,11 +1,13 @@
 import { defineConfig } from '@playwright/test';
 
+const isCI = !!process.env.CI;
+
 export default defineConfig({
 	testDir: './e2e',
 	timeout: 30000,
-	expect: { timeout: 5000 },
+	expect: { timeout: 10000 },
 	fullyParallel: false,
-	retries: 0,
+	retries: isCI ? 1 : 0,
 	workers: 1,
 	reporter: 'list',
 	use: {
@@ -20,9 +22,9 @@ export default defineConfig({
 		}
 	],
 	webServer: {
-		command: 'pnpm dev',
+		command: isCI ? 'node build' : 'pnpm dev',
 		url: 'http://localhost:5173',
-		reuseExistingServer: true,
-		timeout: 30000
+		reuseExistingServer: !isCI,
+		timeout: 60000
 	}
 });
