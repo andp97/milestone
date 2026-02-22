@@ -2,8 +2,9 @@
 	import { enhance } from '$app/forms';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Input from '$lib/components/ui/Input.svelte';
+	import type { PageData } from './$types.js';
 
-	let { data, form } = $props();
+	let { data, form }: { data: PageData; form: { error: string; name?: string } | null } = $props();
 </script>
 
 <svelte:head>

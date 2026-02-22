@@ -72,7 +72,7 @@ export const actions: Actions = {
 		const password = data.get('password')?.toString();
 
 		if (!name || !password || password.length < 8) {
-			return fail(400, { error: 'Name and password (8+ chars) required', name });
+			return fail(400, { error: 'Name and password (8+ chars) required', name: name ?? '' });
 		}
 
 		// Check if user exists

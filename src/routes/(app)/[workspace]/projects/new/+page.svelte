@@ -25,10 +25,12 @@
 		<Input label="Project name" name="name" type="text" required placeholder="e.g. Web App" autofocus />
 
 		<div class="space-y-1">
-			<label class="block text-sm font-medium text-gray-300">Color</label>
+			<label class="block text-sm font-medium text-gray-300" for="color">Color</label>
 			<div class="flex gap-2 flex-wrap">
 				{#each presetColors as c}
 					<button
+                        id="color"
+                        title="Select color"
 						type="button"
 						class="h-8 w-8 rounded-full border-2 transition-all {color === c ? 'border-white scale-110' : 'border-transparent'}"
 						style="background-color: {c}"
