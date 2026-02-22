@@ -1,42 +1,120 @@
-# sv
+# MileStone 🥌
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+> Hit every milestone.
 
-## Creating a project
+A self-hosted project management tool. Track tasks, milestones, and time across projects — with a public shareable board and real-time updates.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Features
 
-```sh
-# create a new project
-npx sv create my-app
+- **Kanban & list views** — drag-and-drop task ordering with fractional indexing
+- **Milestones** — group tasks with progress tracking and target dates
+- **Time tracking** — start/stop timer, manual entries, time-in-status reporting
+- **Comments** — threaded markdown comments with emoji reactions
+- **Public boards** — shareable read-only project view, no login required
+- **Invitations** — email-based project invites for new and existing users
+- **Real-time** — SSE-powered live updates across browser tabs
+- **Keyboard shortcuts** — `T` new task, `N` new project, `Cmd+K` command palette
+
+## Tech stack
+
+- **SvelteKit** + Svelte 5 (runes) + TypeScript
+- **PostgreSQL** + Prisma ORM
+- **Tailwind CSS v4**
+- **Docker** (multi-stage build, `adapter-node`)
+
+---
+
+## Local development
+
+### Prerequisites
+
+- Node.js 22+
+- pnpm (`npm i -g pnpm`)
+- Docker + Docker Compose
+
+### 1. Start backing services
+
+```bash
+docker compose -f docker/docker-compose.yml up db mailpit -d
 ```
 
-To recreate this project with the same configuration:
+This starts PostgreSQL on port 5432 and [Mailpit](https://mailpit.axllent.org/) (SMTP on 1025, web UI on 8025).
 
-```sh
-# recreate this project
-npx sv create --template minimal --types ts --no-install milestone-app
+### 2. Configure environment
+
+```bash
+cp .env.example .env
 ```
 
-## Developing
+The defaults in `.env.example` match the Docker services above — no edits needed for local dev.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### 3. Install and migrate
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+```bash
+pnpm install
+pnpm db:migrate   # runs prisma migrate dev
+pnpm db:seed      # optional: seed demo data
 ```
 
-## Building
+### 4. Run the dev server
 
-To create a production version of your app:
-
-```sh
-npm run build
+```bash
+pnpm dev
 ```
 
-You can preview the production build with `npm run preview`.
+App is at `http://localhost:5173`. Outgoing emails are caught by Mailpit at `http://localhost:8025`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+---
+
+## Running with Docker Compose (all-in-one)
+
+```bash
+docker compose -f docker/docker-compose.yml up --build
+```
+
+App runs at `http://localhost:3000`. Migrations are applied automatically on container start.
+
+---
+
+## Production deployment
+
+Copy `.env.prod.example` to `.env.prod` and fill in your values, then:
+
+```bash
+docker compose -f docker/docker-compose.prod.yml up -d
+```
+
+Key environment variables:
+
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `SESSION_SECRET` | Random string, at least 32 characters |
+| `BASE_URL` | Public URL of your instance (used in email links) |
+| `SMTP_HOST/PORT/USER/PASS/FROM` | Outbound email config |
+
+---
+
+## Commands
+
+```bash
+pnpm dev              # Dev server
+pnpm build            # Production build
+pnpm check            # Svelte type check
+pnpm db:migrate       # Create and apply a Prisma migration
+pnpm db:generate      # Regenerate Prisma client after schema changes
+pnpm db:seed          # Seed database
+pnpm test:e2e         # Run Playwright e2e tests
+```
+
+---
+
+## CI
+
+GitHub Actions runs on every push and PR to `main`:
+
+- **typecheck** — `svelte-check`
+- **e2e** — Playwright against a Postgres service container
+- **docker-build** — validates the Dockerfile builds cleanly
+
+Dependabot keeps npm packages, Docker base images, and Action versions up to date (weekly, Monday).
