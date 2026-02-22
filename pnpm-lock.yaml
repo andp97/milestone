@@ -28,8 +28,8 @@ importers:
         specifier: ^2.36.0
         version: 2.36.0
       marked:
-        specifier: ^15.0.12
-        version: 15.0.12
+        specifier: ^17.0.3
+        version: 17.0.3
       nanoid:
         specifier: ^5.1.6
         version: 5.1.6
@@ -1066,9 +1066,9 @@ packages:
     resolution: {integrity: sha512-g3FeP20LNwhALb/6Cz6Dd4F2ngze0jz7tbzrD2wAV+o9FeNHe4rL+yK2md0J/fiSf1sa1ADhXqi5+oVwOM/eGw==}
     engines: {node: '>=8'}
 
-  marked@15.0.12:
-    resolution: {integrity: sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA==}
-    engines: {node: '>= 18'}
+  marked@17.0.3:
+    resolution: {integrity: sha512-jt1v2ObpyOKR8p4XaUJVk3YWRJ5n+i4+rjQopxvV32rSndTJXvIzuUdWWIy/1pFQMkQmvTXawzDNqOH/CUmx6A==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   mdn-data@2.12.2:
@@ -2320,7 +2320,7 @@ snapshots:
     dependencies:
       semver: 6.3.1
 
-  marked@15.0.12: {}
+  marked@17.0.3: {}
 
   mdn-data@2.12.2: {}
 
