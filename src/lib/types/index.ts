@@ -2,12 +2,12 @@ export type {
   User, Session, Workspace, WorkspaceMember, Project, ProjectMember,
   Milestone, Task, Label, TaskLabel, TimeEntry, StatusChange,
   Comment, CommentReaction, Invitation
-} from '@prisma/client';
+} from '$lib/prisma';
 
 export {
   WorkspaceRole, ProjectRole, MilestoneStatus,
   TaskStatus, TaskPriority
-} from '@prisma/client';
+} from '$lib/prisma';
 
 export interface CommentWithReplies {
   id: string;

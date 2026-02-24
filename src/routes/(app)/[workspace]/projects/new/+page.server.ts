@@ -3,7 +3,7 @@ import type { Actions, PageServerLoad } from './$types.js';
 import { db } from '$lib/server/db.js';
 import { requireAuth, getWorkspaceMember } from '$lib/server/permissions.js';
 import { slugify } from '$lib/utils/slugify.js';
-import { ProjectRole } from '@prisma/client';
+import { ProjectRole } from '$lib/prisma';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const user = await requireAuth(locals);

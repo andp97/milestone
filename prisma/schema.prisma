@@ -1,10 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "./generated"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -16,15 +16,15 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions             Session[]
-  workspaceMembers     WorkspaceMember[]
-  projectMembers       ProjectMember[]
-  assignedTasks        Task[]            @relation("TaskAssignee")
-  createdTasks         Task[]            @relation("TaskCreator")
-  timeEntries          TimeEntry[]
-  comments             Comment[]
-  commentReactions     CommentReaction[]
-  passwordResetTokens  PasswordResetToken[]
+  sessions            Session[]
+  workspaceMembers    WorkspaceMember[]
+  projectMembers      ProjectMember[]
+  assignedTasks       Task[]               @relation("TaskAssignee")
+  createdTasks        Task[]               @relation("TaskCreator")
+  timeEntries         TimeEntry[]
+  comments            Comment[]
+  commentReactions    CommentReaction[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Session {
@@ -72,21 +72,21 @@ enum WorkspaceRole {
 }
 
 model Project {
-  id         String   @id @default(cuid())
+  id          String   @id @default(cuid())
   workspaceId String
-  name       String
-  slug       String
-  color      String   @default("#6366f1")
-  isPublic   Boolean  @default(false)
-  publicSlug String?  @unique
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  name        String
+  slug        String
+  color       String   @default("#6366f1")
+  isPublic    Boolean  @default(false)
+  publicSlug  String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
-  workspace  Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  members    ProjectMember[]
-  milestones Milestone[]
-  tasks      Task[]
-  labels     Label[]
+  workspace   Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  members     ProjectMember[]
+  milestones  Milestone[]
+  tasks       Task[]
+  labels      Label[]
   invitations Invitation[]
 
   @@unique([workspaceId, slug])
@@ -213,7 +213,7 @@ model TimeEntry {
   userId      String
   startTime   DateTime
   endTime     DateTime?
-  duration    Int?      // seconds
+  duration    Int? // seconds
   description String?
   createdAt   DateTime  @default(now())
 
