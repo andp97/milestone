@@ -7,3 +7,8 @@ export function slugify(text: string): string {
 		.replace(/-+/g, '-')
 		.replace(/^-+|-+$/g, '');
 }
+
+export function toIdentifier(name: string): string {
+	const clean = name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+	return (clean || 'WRK').slice(0, 3).padEnd(3, 'X');
+}

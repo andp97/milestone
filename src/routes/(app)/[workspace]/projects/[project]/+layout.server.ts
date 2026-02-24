@@ -30,6 +30,7 @@ export const load: LayoutServerLoad = async ({ params, locals }) => {
 			isPublic: project.isPublic,
 			publicSlug: project.publicSlug
 		},
+		workspaceIdentifier: workspace.identifier,
 		projectRole: role,
 		members: members.map((m) => ({ ...m.user, role: m.role })),
 		milestones,
