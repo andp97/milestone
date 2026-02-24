@@ -22,27 +22,32 @@ export const actions: Actions = {
 			return fail(400, { error: 'Password must be at least 8 characters', name, email });
 		}
 
-		const existing = await db.user.findUnique({ where: { email } });
-		if (existing) {
-			return fail(400, { error: 'An account with this email already exists', name, email });
-		}
+        try{
+            const existing = await db.user.findUnique({ where: { email } });
+            if (existing) {
+                return fail(400, { error: 'An account with this email already exists', name, email });
+            }
 
-		const user = await db.user.create({
-			data: {
-				name,
-				email,
-				passwordHash: await hashPassword(password)
-			}
-		});
+            const user = await db.user.create({
+                data: {
+                    name,
+                    email,
+                    passwordHash: await hashPassword(password)
+                }
+            });
 
-		const sessionId = await createSession(user.id);
-		cookies.set('session_id', sessionId, {
-			path: '/',
-			httpOnly: true,
-			secure: process.env.NODE_ENV === 'production',
-			sameSite: 'lax',
-			maxAge: 30 * 24 * 60 * 60
-		});
+            const sessionId = await createSession(user.id);
+            cookies.set('session_id', sessionId, {
+                path: '/',
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+                maxAge: 30 * 24 * 60 * 60
+            });
+        }catch(e){
+            console.error(e);
+            return fail(500, { error: 'Service temporary unavailable', name, email });
+        }
 
 		throw redirect(302, '/');
 	}

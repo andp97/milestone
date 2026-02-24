@@ -17,20 +17,25 @@ export const actions: Actions = {
 			return fail(400, { error: 'Email and password are required', email });
 		}
 
-		const user = await db.user.findUnique({ where: { email } });
-		if (!user || !(await verifyPassword(password, user.passwordHash))) {
-			return fail(400, { error: 'Invalid email or password', email });
-		}
+        try {
+            const user = await db.user.findUnique({ where: { email } });
+            if (!user || !(await verifyPassword(password, user.passwordHash))) {
+                return fail(400, { error: 'Invalid email or password', email });
+            }
 
-		const sessionId = await createSession(user.id);
-		cookies.set('session_id', sessionId, {
-			path: '/',
-			httpOnly: true,
-			secure: process.env.NODE_ENV === 'production',
-			sameSite: 'lax',
-			maxAge: 30 * 24 * 60 * 60
-		});
+            const sessionId = await createSession(user.id);
+            cookies.set('session_id', sessionId, {
+                path: '/',
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+                maxAge: 30 * 24 * 60 * 60
+            });
+        }catch(e){
+            console.error(e);
+            return fail(500, { error: 'Service temporary unavailable', email });
+        }
 
-		throw redirect(302, '/');
+        throw redirect(302, '/');
 	}
 };
