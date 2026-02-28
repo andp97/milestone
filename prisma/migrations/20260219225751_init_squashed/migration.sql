@@ -64,6 +64,7 @@ CREATE TABLE "Project" (
     "workspaceId" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "slug" TEXT NOT NULL,
+    "identifier" TEXT NOT NULL,
     "color" TEXT NOT NULL DEFAULT '#6366f1',
     "isPublic" BOOLEAN NOT NULL DEFAULT false,
     "publicSlug" TEXT,
@@ -102,6 +103,8 @@ CREATE TABLE "Milestone" (
 CREATE TABLE "Task" (
     "id" TEXT NOT NULL,
     "projectId" TEXT NOT NULL,
+    "workspaceId" TEXT NOT NULL,
+    "number" INTEGER NOT NULL,
     "milestoneId" TEXT,
     "title" TEXT NOT NULL,
     "description" TEXT,
@@ -185,6 +188,17 @@ CREATE TABLE "CommentReaction" (
 );
 
 -- CreateTable
+CREATE TABLE "PasswordResetToken" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "token" TEXT NOT NULL,
+    "expiresAt" TIMESTAMP(3) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "PasswordResetToken_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "Invitation" (
     "id" TEXT NOT NULL,
     "projectId" TEXT NOT NULL,
@@ -222,6 +236,9 @@ CREATE INDEX "Project_workspaceId_idx" ON "Project"("workspaceId");
 CREATE UNIQUE INDEX "Project_workspaceId_slug_key" ON "Project"("workspaceId", "slug");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "Project_workspaceId_identifier_key" ON "Project"("workspaceId", "identifier");
+
+-- CreateIndex
 CREATE INDEX "ProjectMember_projectId_idx" ON "ProjectMember"("projectId");
 
 -- CreateIndex
@@ -229,6 +246,9 @@ CREATE UNIQUE INDEX "ProjectMember_userId_projectId_key" ON "ProjectMember"("use
 
 -- CreateIndex
 CREATE INDEX "Milestone_projectId_idx" ON "Milestone"("projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Task_projectId_number_key" ON "Task"("projectId", "number");
 
 -- CreateIndex
 CREATE INDEX "Task_projectId_status_idx" ON "Task"("projectId", "status");
@@ -264,6 +284,9 @@ CREATE INDEX "Comment_parentId_idx" ON "Comment"("parentId");
 CREATE UNIQUE INDEX "CommentReaction_commentId_userId_emoji_key" ON "CommentReaction"("commentId", "userId", "emoji");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "PasswordResetToken_token_key" ON "PasswordResetToken"("token");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Invitation_token_key" ON "Invitation"("token");
 
 -- CreateIndex
@@ -295,6 +318,9 @@ ALTER TABLE "Milestone" ADD CONSTRAINT "Milestone_projectId_fkey" FOREIGN KEY ("
 
 -- AddForeignKey
 ALTER TABLE "Task" ADD CONSTRAINT "Task_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "Project"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Task" ADD CONSTRAINT "Task_workspaceId_fkey" FOREIGN KEY ("workspaceId") REFERENCES "Workspace"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Task" ADD CONSTRAINT "Task_milestoneId_fkey" FOREIGN KEY ("milestoneId") REFERENCES "Milestone"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -340,3 +366,6 @@ ALTER TABLE "CommentReaction" ADD CONSTRAINT "CommentReaction_userId_fkey" FOREI
 
 -- AddForeignKey
 ALTER TABLE "Invitation" ADD CONSTRAINT "Invitation_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "Project"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PasswordResetToken" ADD CONSTRAINT "PasswordResetToken_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
