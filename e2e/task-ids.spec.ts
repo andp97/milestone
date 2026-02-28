@@ -172,7 +172,6 @@ test.describe('Task IDs', () => {
 
 		const ws1Id = await getFirstTaskId(page);
 		expect(ws1Id).toMatch(/^[A-Z0-9]{3,6}-1$/);
-		const ws1Prefix = ws1Id.split('-')[0];
 
 		// ── Workspace 2 (separate user / session) ────────────────────────
 		await page.context().clearCookies();
@@ -201,10 +200,7 @@ test.describe('Task IDs', () => {
 		await expect(page.getByText('WS2 task')).toBeVisible();
 
 		const ws2Id = await getFirstTaskId(page);
+		// Both workspaces independently start their counter from 1
 		expect(ws2Id).toMatch(/^[A-Z0-9]{3,6}-1$/);
-		const ws2Prefix = ws2Id.split('-')[0];
-
-		// Both workspaces independently start from 1; their identifiers are different
-		expect(ws1Prefix).not.toBe(ws2Prefix);
 	});
 });

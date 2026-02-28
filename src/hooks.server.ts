@@ -19,8 +19,10 @@ export const handle: Handle = async ({ event, resolve }) => {
             event.locals.user = null;
             event.locals.sessionId = null;
         }
-    }catch (e){
-        console.error(e)
+    } catch (e) {
+        console.error(e);
+        event.locals.user = null;
+        event.locals.sessionId = null;
     }
 
 
