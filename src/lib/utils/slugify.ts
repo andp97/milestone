@@ -10,5 +10,5 @@ export function slugify(text: string): string {
 
 export function toIdentifier(name: string): string {
 	const clean = name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-	return (clean || 'WRK').slice(0, 3).padEnd(3, 'X');
+	return (clean || 'PRJ').slice(0, 6).padEnd(3, 'X');
 }

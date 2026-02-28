@@ -331,7 +331,7 @@ export type TaskOrderByWithRelationInput = {
 
 export type TaskWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  workspaceId_number?: Prisma.TaskWorkspaceIdNumberCompoundUniqueInput
+  projectId_number?: Prisma.TaskProjectIdNumberCompoundUniqueInput
   AND?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
   OR?: Prisma.TaskWhereInput[]
   NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
@@ -357,7 +357,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   timeEntries?: Prisma.TimeEntryListRelationFilter
   statusChanges?: Prisma.StatusChangeListRelationFilter
   comments?: Prisma.CommentListRelationFilter
-}, "id" | "workspaceId_number">
+}, "id" | "projectId_number">
 
 export type TaskOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -541,8 +541,8 @@ export type TaskOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type TaskWorkspaceIdNumberCompoundUniqueInput = {
-  workspaceId: string
+export type TaskProjectIdNumberCompoundUniqueInput = {
+  projectId: string
   number: number
 }
 

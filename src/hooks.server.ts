@@ -1,4 +1,4 @@
-import type { Handle } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit';
 import { validateSession } from '$lib/server/auth.js';
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -25,4 +25,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 
 	return resolve(event);
+};
+
+export const handleError: HandleServerError = ({ error, event }) => {
+	console.error(`[server error] ${event.request.method} ${event.url.pathname}`, error);
 };

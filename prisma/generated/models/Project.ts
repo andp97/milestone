@@ -29,6 +29,7 @@ export type ProjectMinAggregateOutputType = {
   workspaceId: string | null
   name: string | null
   slug: string | null
+  identifier: string | null
   color: string | null
   isPublic: boolean | null
   publicSlug: string | null
@@ -41,6 +42,7 @@ export type ProjectMaxAggregateOutputType = {
   workspaceId: string | null
   name: string | null
   slug: string | null
+  identifier: string | null
   color: string | null
   isPublic: boolean | null
   publicSlug: string | null
@@ -53,6 +55,7 @@ export type ProjectCountAggregateOutputType = {
   workspaceId: number
   name: number
   slug: number
+  identifier: number
   color: number
   isPublic: number
   publicSlug: number
@@ -67,6 +70,7 @@ export type ProjectMinAggregateInputType = {
   workspaceId?: true
   name?: true
   slug?: true
+  identifier?: true
   color?: true
   isPublic?: true
   publicSlug?: true
@@ -79,6 +83,7 @@ export type ProjectMaxAggregateInputType = {
   workspaceId?: true
   name?: true
   slug?: true
+  identifier?: true
   color?: true
   isPublic?: true
   publicSlug?: true
@@ -91,6 +96,7 @@ export type ProjectCountAggregateInputType = {
   workspaceId?: true
   name?: true
   slug?: true
+  identifier?: true
   color?: true
   isPublic?: true
   publicSlug?: true
@@ -176,6 +182,7 @@ export type ProjectGroupByOutputType = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color: string
   isPublic: boolean
   publicSlug: string | null
@@ -209,6 +216,7 @@ export type ProjectWhereInput = {
   workspaceId?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
+  identifier?: Prisma.StringFilter<"Project"> | string
   color?: Prisma.StringFilter<"Project"> | string
   isPublic?: Prisma.BoolFilter<"Project"> | boolean
   publicSlug?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -227,6 +235,7 @@ export type ProjectOrderByWithRelationInput = {
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  identifier?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   publicSlug?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -244,12 +253,14 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   publicSlug?: string
   workspaceId_slug?: Prisma.ProjectWorkspaceIdSlugCompoundUniqueInput
+  workspaceId_identifier?: Prisma.ProjectWorkspaceIdIdentifierCompoundUniqueInput
   AND?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   workspaceId?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
+  identifier?: Prisma.StringFilter<"Project"> | string
   color?: Prisma.StringFilter<"Project"> | string
   isPublic?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -260,13 +271,14 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   tasks?: Prisma.TaskListRelationFilter
   labels?: Prisma.LabelListRelationFilter
   invitations?: Prisma.InvitationListRelationFilter
-}, "id" | "publicSlug" | "workspaceId_slug">
+}, "id" | "publicSlug" | "workspaceId_slug" | "workspaceId_identifier">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  identifier?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   publicSlug?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,6 +297,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   workspaceId?: Prisma.StringWithAggregatesFilter<"Project"> | string
   name?: Prisma.StringWithAggregatesFilter<"Project"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  identifier?: Prisma.StringWithAggregatesFilter<"Project"> | string
   color?: Prisma.StringWithAggregatesFilter<"Project"> | string
   isPublic?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   publicSlug?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
@@ -296,6 +309,7 @@ export type ProjectCreateInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -314,6 +328,7 @@ export type ProjectUncheckedCreateInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -330,6 +345,7 @@ export type ProjectUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -348,6 +364,7 @@ export type ProjectUncheckedUpdateInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -365,6 +382,7 @@ export type ProjectCreateManyInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -376,6 +394,7 @@ export type ProjectUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -388,6 +407,7 @@ export type ProjectUncheckedUpdateManyInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -410,11 +430,17 @@ export type ProjectWorkspaceIdSlugCompoundUniqueInput = {
   slug: string
 }
 
+export type ProjectWorkspaceIdIdentifierCompoundUniqueInput = {
+  workspaceId: string
+  identifier: string
+}
+
 export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  identifier?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   publicSlug?: Prisma.SortOrder
@@ -427,6 +453,7 @@ export type ProjectMaxOrderByAggregateInput = {
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  identifier?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   publicSlug?: Prisma.SortOrder
@@ -439,6 +466,7 @@ export type ProjectMinOrderByAggregateInput = {
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  identifier?: Prisma.SortOrder
   color?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   publicSlug?: Prisma.SortOrder
@@ -571,6 +599,7 @@ export type ProjectCreateWithoutWorkspaceInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -587,6 +616,7 @@ export type ProjectUncheckedCreateWithoutWorkspaceInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -633,6 +663,7 @@ export type ProjectScalarWhereInput = {
   workspaceId?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
+  identifier?: Prisma.StringFilter<"Project"> | string
   color?: Prisma.StringFilter<"Project"> | string
   isPublic?: Prisma.BoolFilter<"Project"> | boolean
   publicSlug?: Prisma.StringNullableFilter<"Project"> | string | null
@@ -644,6 +675,7 @@ export type ProjectCreateWithoutMembersInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -661,6 +693,7 @@ export type ProjectUncheckedCreateWithoutMembersInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -692,6 +725,7 @@ export type ProjectUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -709,6 +743,7 @@ export type ProjectUncheckedUpdateWithoutMembersInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -724,6 +759,7 @@ export type ProjectCreateWithoutMilestonesInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -741,6 +777,7 @@ export type ProjectUncheckedCreateWithoutMilestonesInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -772,6 +809,7 @@ export type ProjectUpdateWithoutMilestonesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -789,6 +827,7 @@ export type ProjectUncheckedUpdateWithoutMilestonesInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -804,6 +843,7 @@ export type ProjectCreateWithoutTasksInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -821,6 +861,7 @@ export type ProjectUncheckedCreateWithoutTasksInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -852,6 +893,7 @@ export type ProjectUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -869,6 +911,7 @@ export type ProjectUncheckedUpdateWithoutTasksInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -884,6 +927,7 @@ export type ProjectCreateWithoutLabelsInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -901,6 +945,7 @@ export type ProjectUncheckedCreateWithoutLabelsInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -932,6 +977,7 @@ export type ProjectUpdateWithoutLabelsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -949,6 +995,7 @@ export type ProjectUncheckedUpdateWithoutLabelsInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -964,6 +1011,7 @@ export type ProjectCreateWithoutInvitationsInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -981,6 +1029,7 @@ export type ProjectUncheckedCreateWithoutInvitationsInput = {
   workspaceId: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -1012,6 +1061,7 @@ export type ProjectUpdateWithoutInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1029,6 +1079,7 @@ export type ProjectUncheckedUpdateWithoutInvitationsInput = {
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1044,6 +1095,7 @@ export type ProjectCreateManyWorkspaceInput = {
   id?: string
   name: string
   slug: string
+  identifier: string
   color?: string
   isPublic?: boolean
   publicSlug?: string | null
@@ -1055,6 +1107,7 @@ export type ProjectUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1071,6 +1124,7 @@ export type ProjectUncheckedUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1087,6 +1141,7 @@ export type ProjectUncheckedUpdateManyWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  identifier?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   publicSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1166,6 +1221,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   workspaceId?: boolean
   name?: boolean
   slug?: boolean
+  identifier?: boolean
   color?: boolean
   isPublic?: boolean
   publicSlug?: boolean
@@ -1185,6 +1241,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   workspaceId?: boolean
   name?: boolean
   slug?: boolean
+  identifier?: boolean
   color?: boolean
   isPublic?: boolean
   publicSlug?: boolean
@@ -1198,6 +1255,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   workspaceId?: boolean
   name?: boolean
   slug?: boolean
+  identifier?: boolean
   color?: boolean
   isPublic?: boolean
   publicSlug?: boolean
@@ -1211,6 +1269,7 @@ export type ProjectSelectScalar = {
   workspaceId?: boolean
   name?: boolean
   slug?: boolean
+  identifier?: boolean
   color?: boolean
   isPublic?: boolean
   publicSlug?: boolean
@@ -1218,7 +1277,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "name" | "slug" | "color" | "isPublic" | "publicSlug" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "name" | "slug" | "identifier" | "color" | "isPublic" | "publicSlug" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Project$membersArgs<ExtArgs>
@@ -1250,6 +1309,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     workspaceId: string
     name: string
     slug: string
+    identifier: string
     color: string
     isPublic: boolean
     publicSlug: string | null
@@ -1688,6 +1748,7 @@ export interface ProjectFieldRefs {
   readonly workspaceId: Prisma.FieldRef<"Project", 'String'>
   readonly name: Prisma.FieldRef<"Project", 'String'>
   readonly slug: Prisma.FieldRef<"Project", 'String'>
+  readonly identifier: Prisma.FieldRef<"Project", 'String'>
   readonly color: Prisma.FieldRef<"Project", 'String'>
   readonly isPublic: Prisma.FieldRef<"Project", 'Boolean'>
   readonly publicSlug: Prisma.FieldRef<"Project", 'String'>

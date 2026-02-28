@@ -30,9 +30,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	});
 	const position = (lastTask?.position ?? 0) + 1000;
 
-	// Get next sequential number for this workspace
+	// Get next sequential number for this project
 	const last = await db.task.aggregate({
-		where: { workspaceId: project.workspaceId },
+		where: { projectId },
 		_max: { number: true }
 	});
 	const number = (last._max.number ?? 0) + 1;

@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types.js';
 import { db } from '$lib/server/db.js';
 
 export const load: PageServerLoad = async ({ parent }) => {
-	const { project, workspaceIdentifier } = await parent();
+	const { project } = await parent();
 
 	const tasks = await db.task.findMany({
 		where: { projectId: project.id },
@@ -13,5 +13,5 @@ export const load: PageServerLoad = async ({ parent }) => {
 		orderBy: { position: 'asc' }
 	});
 
-	return { tasks: tasks.map((t) => ({ ...t, taskId: `${workspaceIdentifier}-${t.number}` })) };
+	return { tasks: tasks.map((t) => ({ ...t, taskId: `${project.identifier}-${t.number}` })) };
 };

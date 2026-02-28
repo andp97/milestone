@@ -112,7 +112,6 @@ export const WorkspaceScalarFieldEnum = {
   id: 'id',
   name: 'name',
   slug: 'slug',
-  identifier: 'identifier',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -136,6 +135,7 @@ export const ProjectScalarFieldEnum = {
   workspaceId: 'workspaceId',
   name: 'name',
   slug: 'slug',
+  identifier: 'identifier',
   color: 'color',
   isPublic: 'isPublic',
   publicSlug: 'publicSlug',

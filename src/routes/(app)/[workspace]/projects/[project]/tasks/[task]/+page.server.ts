@@ -3,7 +3,7 @@ import type { PageServerLoad } from './$types.js';
 import { db } from '$lib/server/db.js';
 
 export const load: PageServerLoad = async ({ params, parent }) => {
-	const { project, workspaceIdentifier } = await parent();
+	const { project } = await parent();
 
 	const task = await db.task.findUnique({
 		where: { id: params.task },
@@ -48,5 +48,5 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 	// Time summary
 	const totalTime = task.timeEntries.reduce((sum, te) => sum + (te.duration || 0), 0);
 
-	return { task: { ...task, taskId: `${workspaceIdentifier}-${task.number}` }, totalTime };
+	return { task: { ...task, taskId: `${project.identifier}-${task.number}` }, totalTime };
 };

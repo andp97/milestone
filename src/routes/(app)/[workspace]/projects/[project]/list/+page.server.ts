@@ -3,7 +3,7 @@ import { db } from '$lib/server/db.js';
 import type { Prisma } from '$lib/prisma';
 
 export const load: PageServerLoad = async ({ parent, url }) => {
-	const { project, workspaceIdentifier } = await parent();
+	const { project } = await parent();
 
 	const status = url.searchParams.get('status');
 	const priority = url.searchParams.get('priority');
@@ -38,7 +38,7 @@ export const load: PageServerLoad = async ({ parent, url }) => {
 	});
 
 	return {
-		tasks: tasks.map((t) => ({ ...t, taskId: `${workspaceIdentifier}-${t.number}` })),
+		tasks: tasks.map((t) => ({ ...t, taskId: `${project.identifier}-${t.number}` })),
 		filters: { status, priority, assignee, milestone, sort, dir }
 	};
 };

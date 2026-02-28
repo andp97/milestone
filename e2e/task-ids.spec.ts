@@ -1,11 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * Returns the text of the first visible task ID element (e.g. "WSS-1").
- * Task IDs are rendered in font-mono spans/paragraphs/tds and match /[A-Z0-9]{3}-\d+/.
+ * Returns the text of the first visible task ID element (e.g. "IDPRO-1").
+ * Task IDs are rendered in font-mono spans/paragraphs/tds and match /[A-Z0-9]{3,6}-\d+/.
  */
 async function getFirstTaskId(page: Page): Promise<string> {
-	const el = page.getByText(/^[A-Z0-9]{3}-\d+$/).first();
+	const el = page.getByText(/^[A-Z0-9]{3,6}-\d+$/).first();
 	await expect(el).toBeVisible();
 	return (await el.textContent())!.trim();
 }
@@ -38,8 +38,8 @@ test.describe('Task IDs', () => {
 		await page.getByRole('dialog').getByRole('button', { name: 'Create' }).click();
 		await expect(page.getByText('Board ID task')).toBeVisible();
 
-		// Board card should show a task ID in the format XXX-1
-		await expect(page.getByText(/^[A-Z0-9]{3}-1$/)).toBeVisible();
+		// Board card should show a task ID in the format XXXXX-1
+		await expect(page.getByText(/^[A-Z0-9]{3,6}-1$/)).toBeVisible();
 	});
 
 	test('task ID shown as column in list view', async ({ page }) => {
@@ -57,7 +57,7 @@ test.describe('Task IDs', () => {
 
 		// Task ID column should be visible alongside the task title
 		await expect(page.getByText('List view task')).toBeVisible();
-		await expect(page.getByText(/^[A-Z0-9]{3}-1$/)).toBeVisible();
+		await expect(page.getByText(/^[A-Z0-9]{3,6}-1$/)).toBeVisible();
 	});
 
 	test('task ID shown on task detail page', async ({ page }) => {
@@ -73,7 +73,7 @@ test.describe('Task IDs', () => {
 		await page.waitForURL(/\/tasks\//);
 
 		// Task ID should appear in the header next to the title
-		await expect(page.getByText(/^[A-Z0-9]{3}-1$/)).toBeVisible();
+		await expect(page.getByText(/^[A-Z0-9]{3,6}-1$/)).toBeVisible();
 		await expect(page.getByRole('heading', { name: 'Detail ID task' })).toBeVisible();
 	});
 
@@ -88,21 +88,21 @@ test.describe('Task IDs', () => {
 		}
 
 		// All three sequential IDs should be visible on the board
-		await expect(page.getByText(/^[A-Z0-9]{3}-1$/)).toBeVisible();
-		await expect(page.getByText(/^[A-Z0-9]{3}-2$/)).toBeVisible();
-		await expect(page.getByText(/^[A-Z0-9]{3}-3$/)).toBeVisible();
+		await expect(page.getByText(/^[A-Z0-9]{3,6}-1$/)).toBeVisible();
+		await expect(page.getByText(/^[A-Z0-9]{3,6}-2$/)).toBeVisible();
+		await expect(page.getByText(/^[A-Z0-9]{3,6}-3$/)).toBeVisible();
 	});
 
-	test('tasks in different projects within one workspace share the counter', async ({ page }) => {
-		const email = `taskid-shared-${Date.now()}@example.com`;
+	test('tasks in different projects within one workspace have independent counters', async ({ page }) => {
+		const email = `taskid-indep-${Date.now()}@example.com`;
 		await page.goto('/register');
-		await page.getByLabel('Name').fill('Shared Counter Tester');
+		await page.getByLabel('Name').fill('Independent Counter Tester');
 		await page.getByLabel('Email').fill(email);
 		await page.getByLabel('Password').fill('testpassword123');
 		await page.getByRole('button', { name: 'Create account' }).click();
 		await expect(page).toHaveURL('/new-workspace');
 
-		const wsName = `ws-shr-${Date.now().toString(36).slice(-4)}`;
+		const wsName = `ws-ind-${Date.now().toString(36).slice(-4)}`;
 		await page.getByLabel('Workspace name').fill(wsName);
 		await page.getByRole('button', { name: 'Create workspace' }).click();
 		await page.waitForURL(new RegExp(`/${wsName}`));
@@ -118,10 +118,10 @@ test.describe('Task IDs', () => {
 		await page.getByRole('dialog').getByRole('button', { name: 'Create' }).click();
 		await expect(page.getByText('Alpha task')).toBeVisible();
 
-		// Capture the identifier prefix (e.g. "WSS" from "WSS-1")
-		const firstId = await getFirstTaskId(page);
-		expect(firstId).toMatch(/^[A-Z0-9]{3}-1$/);
-		const prefix = firstId.split('-')[0];
+		// Capture the identifier prefix for Alpha (e.g. "ALPHAP" from "ALPHAP-1")
+		const alphaId = await getFirstTaskId(page);
+		expect(alphaId).toMatch(/^[A-Z0-9]{3,6}-1$/);
+		const alphaPrefix = alphaId.split('-')[0];
 
 		// Navigate back to workspace and create Project Beta
 		await page.goto(`/${wsName}`);
@@ -136,9 +136,13 @@ test.describe('Task IDs', () => {
 		await page.getByRole('dialog').getByRole('button', { name: 'Create' }).click();
 		await expect(page.getByText('Beta task')).toBeVisible();
 
-		// The task in Project Beta must continue the workspace counter: prefix-2, not prefix-1
-		await expect(page.getByText(`${prefix}-2`)).toBeVisible();
-		await expect(page.getByText(`${prefix}-1`)).not.toBeVisible();
+		// Capture the identifier prefix for Beta
+		const betaId = await getFirstTaskId(page);
+		expect(betaId).toMatch(/^[A-Z0-9]{3,6}-1$/);
+		const betaPrefix = betaId.split('-')[0];
+
+		// Each project starts its own counter at 1 and has a different identifier
+		expect(alphaPrefix).not.toBe(betaPrefix);
 	});
 
 	test('tasks in two different workspaces have independent counters', async ({ page }) => {
@@ -167,7 +171,7 @@ test.describe('Task IDs', () => {
 		await expect(page.getByText('WS1 task')).toBeVisible();
 
 		const ws1Id = await getFirstTaskId(page);
-		expect(ws1Id).toMatch(/^[A-Z0-9]{3}-1$/);
+		expect(ws1Id).toMatch(/^[A-Z0-9]{3,6}-1$/);
 		const ws1Prefix = ws1Id.split('-')[0];
 
 		// ── Workspace 2 (separate user / session) ────────────────────────
@@ -197,7 +201,7 @@ test.describe('Task IDs', () => {
 		await expect(page.getByText('WS2 task')).toBeVisible();
 
 		const ws2Id = await getFirstTaskId(page);
-		expect(ws2Id).toMatch(/^[A-Z0-9]{3}-1$/);
+		expect(ws2Id).toMatch(/^[A-Z0-9]{3,6}-1$/);
 		const ws2Prefix = ws2Id.split('-')[0];
 
 		// Both workspaces independently start from 1; their identifiers are different

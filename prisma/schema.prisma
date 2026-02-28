@@ -39,12 +39,11 @@ model Session {
 }
 
 model Workspace {
-  id         String   @id @default(cuid())
-  name       String
-  slug       String   @unique
-  identifier String   @unique
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   members  WorkspaceMember[]
   projects Project[]
@@ -76,6 +75,7 @@ model Project {
   workspaceId String
   name        String
   slug        String
+  identifier  String
   color       String   @default("#6366f1")
   isPublic    Boolean  @default(false)
   publicSlug  String?  @unique
@@ -90,6 +90,7 @@ model Project {
   invitations Invitation[]
 
   @@unique([workspaceId, slug])
+  @@unique([workspaceId, identifier])
   @@index([workspaceId])
 }
 
@@ -161,7 +162,7 @@ model Task {
   statusChanges StatusChange[]
   comments      Comment[]
 
-  @@unique([workspaceId, number])
+  @@unique([projectId, number])
   @@index([projectId, status])
   @@index([assigneeId])
   @@index([milestoneId])
