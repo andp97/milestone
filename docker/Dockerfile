@@ -1,4 +1,5 @@
 FROM node:25-alpine AS base
+RUN npm install -g corepack
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 FROM base AS deps
