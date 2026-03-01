@@ -1,9 +1,13 @@
 import nodemailer from 'nodemailer';
 import { env } from '$env/dynamic/private';
 
+const port = parseInt(env.SMTP_PORT || '1025');
+const secure = env.SMTP_SECURE === 'true' || port === 465;
+
 const transporter = nodemailer.createTransport({
 	host: env.SMTP_HOST || 'localhost',
-	port: parseInt(env.SMTP_PORT || '1025'),
+	port,
+	secure,
 	auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined
 });
 
