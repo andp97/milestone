@@ -1,6 +1,7 @@
 import { PrismaClient } from '$lib/prisma';
 import { PrismaPg } from "@prisma/adapter-pg";
-import { DATABASE_URL } from '$env/static/private';
+
+const DATABASE_URL = process.env.DATABASE_URL!;
 
 const adapter = new PrismaPg({
     connectionString: DATABASE_URL,
