@@ -48,5 +48,5 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 	// Time summary
 	const totalTime = task.timeEntries.reduce((sum, te) => sum + (te.duration || 0), 0);
 
-	return { task, totalTime };
+	return { task: { ...task, taskId: `${project.identifier}-${task.number}` }, totalTime };
 };

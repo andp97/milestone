@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types.js';
 import { db } from '$lib/server/db.js';
-import type { Prisma } from '@prisma/client';
+import type { Prisma } from '$lib/prisma';
 
 export const load: PageServerLoad = async ({ parent, url }) => {
 	const { project } = await parent();
@@ -37,5 +37,8 @@ export const load: PageServerLoad = async ({ parent, url }) => {
 		orderBy
 	});
 
-	return { tasks, filters: { status, priority, assignee, milestone, sort, dir } };
+	return {
+		tasks: tasks.map((t) => ({ ...t, taskId: `${project.identifier}-${t.number}` })),
+		filters: { status, priority, assignee, milestone, sort, dir }
+	};
 };

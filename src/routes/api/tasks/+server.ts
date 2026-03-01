@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
 import { db } from '$lib/server/db.js';
-import { WorkspaceRole } from '@prisma/client';
+import { WorkspaceRole } from '$lib/prisma';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) throw error(401);
@@ -30,9 +30,18 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	});
 	const position = (lastTask?.position ?? 0) + 1000;
 
+	// Get next sequential number for this project
+	const last = await db.task.aggregate({
+		where: { projectId },
+		_max: { number: true }
+	});
+	const number = (last._max.number ?? 0) + 1;
+
 	const task = await db.task.create({
 		data: {
 			projectId,
+			workspaceId: project.workspaceId,
+			number,
 			title,
 			description: description || null,
 			status: status || 'BACKLOG',

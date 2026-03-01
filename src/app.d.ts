@@ -1,4 +1,4 @@
-import type { User } from '@prisma/client';
+import type { User } from '$lib/prisma';
 
 declare global {
 	namespace App {

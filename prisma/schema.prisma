@@ -1,10 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "./generated"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -16,15 +16,15 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions             Session[]
-  workspaceMembers     WorkspaceMember[]
-  projectMembers       ProjectMember[]
-  assignedTasks        Task[]            @relation("TaskAssignee")
-  createdTasks         Task[]            @relation("TaskCreator")
-  timeEntries          TimeEntry[]
-  comments             Comment[]
-  commentReactions     CommentReaction[]
-  passwordResetTokens  PasswordResetToken[]
+  sessions            Session[]
+  workspaceMembers    WorkspaceMember[]
+  projectMembers      ProjectMember[]
+  assignedTasks       Task[]               @relation("TaskAssignee")
+  createdTasks        Task[]               @relation("TaskCreator")
+  timeEntries         TimeEntry[]
+  comments            Comment[]
+  commentReactions    CommentReaction[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Session {
@@ -47,6 +47,7 @@ model Workspace {
 
   members  WorkspaceMember[]
   projects Project[]
+  tasks    Task[]
 }
 
 model WorkspaceMember {
@@ -70,24 +71,26 @@ enum WorkspaceRole {
 }
 
 model Project {
-  id         String   @id @default(cuid())
+  id          String   @id @default(cuid())
   workspaceId String
-  name       String
-  slug       String
-  color      String   @default("#6366f1")
-  isPublic   Boolean  @default(false)
-  publicSlug String?  @unique
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  name        String
+  slug        String
+  identifier  String
+  color       String   @default("#6366f1")
+  isPublic    Boolean  @default(false)
+  publicSlug  String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
-  workspace  Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  members    ProjectMember[]
-  milestones Milestone[]
-  tasks      Task[]
-  labels     Label[]
+  workspace   Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  members     ProjectMember[]
+  milestones  Milestone[]
+  tasks       Task[]
+  labels      Label[]
   invitations Invitation[]
 
   @@unique([workspaceId, slug])
+  @@unique([workspaceId, identifier])
   @@index([workspaceId])
 }
 
@@ -136,6 +139,8 @@ enum MilestoneStatus {
 model Task {
   id          String       @id @default(cuid())
   projectId   String
+  workspaceId String
+  number      Int
   milestoneId String?
   title       String
   description String?
@@ -148,6 +153,7 @@ model Task {
   updatedAt   DateTime     @updatedAt
 
   project       Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   milestone     Milestone?     @relation(fields: [milestoneId], references: [id], onDelete: SetNull)
   assignee      User?          @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
   creator       User           @relation("TaskCreator", fields: [creatorId], references: [id])
@@ -156,6 +162,7 @@ model Task {
   statusChanges StatusChange[]
   comments      Comment[]
 
+  @@unique([projectId, number])
   @@index([projectId, status])
   @@index([assigneeId])
   @@index([milestoneId])
@@ -207,7 +214,7 @@ model TimeEntry {
   userId      String
   startTime   DateTime
   endTime     DateTime?
-  duration    Int?      // seconds
+  duration    Int? // seconds
   description String?
   createdAt   DateTime  @default(now())
 

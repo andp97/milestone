@@ -26,6 +26,7 @@ export const load: LayoutServerLoad = async ({ params, locals }) => {
 			id: project.id,
 			name: project.name,
 			slug: project.slug,
+			identifier: project.identifier,
 			color: project.color,
 			isPublic: project.isPublic,
 			publicSlug: project.publicSlug

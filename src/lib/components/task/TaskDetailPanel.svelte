@@ -39,6 +39,13 @@
 	let editing = $state(false);
 	let editTitle = $state(task.title);
 	let editDescription = $state(task.description || '');
+	let copied = $state(false);
+
+	async function copyTaskId() {
+		await navigator.clipboard.writeText(task.taskId);
+		copied = true;
+		setTimeout(() => (copied = false), 1500);
+	}
 	let showLogForm = $state(false);
 
 	$effect(() => {
@@ -73,12 +80,19 @@
 				onkeydown={(e) => e.key === 'Enter' && saveTitle()}
 			/>
 		{:else}
-			<h1
-				class="text-xl font-bold text-gray-100 {canEdit ? 'cursor-pointer hover:text-primary-300' : ''}"
-				ondblclick={() => canEdit && (editing = true)}
-			>
-				{task.title}
-			</h1>
+			<div class="flex items-center gap-2">
+				<button
+					onclick={copyTaskId}
+					title="Copy task ID"
+					class="text-sm text-gray-500 font-mono hover:text-gray-300 transition-colors cursor-pointer select-none"
+				>{copied ? 'Copied!' : task.taskId}</button>
+				<h1
+					class="text-xl font-bold text-gray-100 {canEdit ? 'cursor-pointer hover:text-primary-300' : ''}"
+					ondblclick={() => canEdit && (editing = true)}
+				>
+					{task.title}
+				</h1>
+			</div>
 		{/if}
 
 		<!-- Description -->

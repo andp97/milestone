@@ -4,7 +4,7 @@ import { db } from '$lib/server/db.js';
 import { nanoid } from 'nanoid';
 import { requireAuth, getProjectMember } from '$lib/server/permissions.js';
 import { sendInvitationEmail } from '$lib/server/email.js';
-import { ProjectRole } from '@prisma/client';
+import { ProjectRole } from '$lib/prisma';
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { project } = await parent();

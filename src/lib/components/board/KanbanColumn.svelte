@@ -5,6 +5,7 @@
 
 	interface TaskData {
 		id: string;
+		taskId: string;
 		title: string;
 		status: string;
 		priority: string;

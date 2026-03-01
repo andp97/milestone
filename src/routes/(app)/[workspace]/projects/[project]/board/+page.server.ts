@@ -13,5 +13,5 @@ export const load: PageServerLoad = async ({ parent }) => {
 		orderBy: { position: 'asc' }
 	});
 
-	return { tasks };
+	return { tasks: tasks.map((t) => ({ ...t, taskId: `${project.identifier}-${t.number}` })) };
 };

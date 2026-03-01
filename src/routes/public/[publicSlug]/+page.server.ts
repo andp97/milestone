@@ -5,7 +5,13 @@ import { db } from '$lib/server/db.js';
 export const load: PageServerLoad = async ({ params }) => {
 	const project = await db.project.findUnique({
 		where: { publicSlug: params.publicSlug },
-		select: { id: true, name: true, color: true, isPublic: true }
+		select: {
+			id: true,
+			name: true,
+			color: true,
+			isPublic: true,
+			identifier: true
+		}
 	});
 
 	if (!project || !project.isPublic) throw error(404, 'Board not found');
@@ -29,7 +35,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	return {
 		project,
-		tasks,
+		tasks: tasks.map((t) => ({ ...t, taskId: `${project.identifier}-${t.number}` })),
 		milestones: milestones.map((m) => ({
 			...m,
 			totalTasks: m._count.tasks,

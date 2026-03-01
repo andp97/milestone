@@ -6,6 +6,7 @@
 
 	interface TaskData {
 		id: string;
+		taskId: string;
 		title: string;
 		status: string;
 		priority: string;
@@ -30,6 +31,7 @@
 	<td class="px-3 py-2.5 w-32">
 		<StatusBadge status={task.status} />
 	</td>
+	<td class="px-3 py-2.5 w-24 text-xs text-gray-500 font-mono shrink-0">{task.taskId}</td>
 	<td class="px-3 py-2.5">
 		<a {href} class="text-sm text-gray-100 hover:text-primary-300 transition-colors line-clamp-1">
 			{task.title}

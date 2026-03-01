@@ -2,8 +2,8 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
 import { db } from '$lib/server/db.js';
 import { requireAuth, getWorkspaceMember } from '$lib/server/permissions.js';
-import { slugify } from '$lib/utils/slugify.js';
-import { ProjectRole } from '@prisma/client';
+import { slugify, toIdentifier } from '$lib/utils/slugify.js';
+import { ProjectRole, Prisma } from '$lib/prisma';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const user = await requireAuth(locals);
@@ -27,18 +27,37 @@ export const actions: Actions = {
 		});
 		if (existing) slug = `${slug}-${Date.now().toString(36)}`;
 
-		const project = await db.project.create({
-			data: {
-				workspaceId: workspace.id,
-				name,
-				slug,
-				color,
-				members: {
-					create: { userId: user.id, role: ProjectRole.ADMIN }
-				}
-			}
-		});
+		const baseIdentifier = toIdentifier(name);
+		const prefix = baseIdentifier.slice(0, Math.min(baseIdentifier.length - 1, 5));
+		const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+		const candidates = [baseIdentifier, ...chars.split('').map(c => prefix + c)];
 
+		let project;
+		for (const identifier of candidates) {
+			try {
+				project = await db.project.create({
+					data: {
+						workspaceId: workspace.id,
+						name,
+						slug,
+						identifier,
+						color,
+						members: {
+							create: { userId: user.id, role: ProjectRole.ADMIN }
+						}
+					}
+				});
+				break;
+			} catch (e) {
+				if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
+					const target = e.meta?.target as string[] | undefined;
+					if (target?.includes('identifier')) continue;
+				}
+				throw e;
+			}
+		}
+
+		if (!project) return fail(500, { error: 'Could not generate a unique project identifier' });
 		throw redirect(302, `/${params.workspace}/projects/${project.slug}/board`);
 	}
 };
