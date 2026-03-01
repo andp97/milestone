@@ -1,11 +1,10 @@
 import { PrismaClient } from '$lib/prisma';
 import { PrismaPg } from "@prisma/adapter-pg";
+import { DATABASE_URL } from '$env/static/private';
+import pg from 'pg';
 
-const DATABASE_URL = process.env.DATABASE_URL!;
-
-const adapter = new PrismaPg({
-    connectionString: DATABASE_URL,
-});
+const pool = new pg.Pool({ connectionString: DATABASE_URL });
+const adapter = new PrismaPg(pool);
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
 export const db = globalForPrisma.prisma || new PrismaClient({adapter});
