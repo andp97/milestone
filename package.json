@@ -23,7 +23,7 @@
     "@types/pg": "^8.18.0",
     "bcrypt": "^6.0.0",
     "isomorphic-dompurify": "^2.36.0",
-    "marked": "^17.0.3",
+    "marked": "^17.0.4",
     "nanoid": "^5.1.6",
     "nodemailer": "^8.0.1",
     "pg": "^8.20.0",
