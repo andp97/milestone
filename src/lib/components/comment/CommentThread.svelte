@@ -11,9 +11,10 @@
 		comments: any[];
 		userId: string;
 		members: { id: string; name: string }[];
+		canEdit: boolean;
 	}
 
-	let { taskId, comments, userId, members }: Props = $props();
+	let { taskId, comments, userId, members, canEdit }: Props = $props();
 
 	let replyingTo = $state<string | null>(null);
 
@@ -80,10 +81,12 @@
 
 					<!-- Actions -->
 					<div class="flex gap-2 mt-2">
+						{#if canEdit}
 						<button
 							class="text-xs text-gray-500 hover:text-gray-300"
 							onclick={() => (replyingTo = replyingTo === comment.id ? null : comment.id)}
 						>Reply</button>
+						{/if}
 						<div class="relative">
 							<button
 								class="text-xs text-gray-500 hover:text-gray-300"
@@ -150,5 +153,7 @@
 	{/if}
 
 	<!-- New comment -->
+	{#if canEdit}
 	<CommentEditor onsubmit={(content) => addComment(content)} />
+	{/if}
 </div>
