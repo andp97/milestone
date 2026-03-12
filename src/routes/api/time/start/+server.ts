@@ -1,6 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
 import { db } from '$lib/server/db.js';
+import { getProjectMember, canEditProject } from '$lib/server/permissions.js';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) throw error(401);
@@ -9,6 +10,14 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const { taskId, description } = body;
 
 	if (!taskId) throw error(400, 'taskId required');
+
+	const task = await db.task.findUnique({
+		where: { id: taskId },
+		include: { project: { include: { workspace: true } } }
+	});
+	if (!task) throw error(404);
+	const { role } = await getProjectMember(locals.user.id, task.project.workspace.slug, task.project.slug);
+	if (!canEditProject(role)) throw error(403);
 
 	// Stop any existing active timer
 	const active = await db.timeEntry.findFirst({

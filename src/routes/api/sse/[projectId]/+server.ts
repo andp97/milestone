@@ -1,11 +1,20 @@
 import type { RequestHandler } from './$types.js';
 import { subscribe } from '$lib/server/sse.js';
 import { error } from '@sveltejs/kit';
+import { db } from '$lib/server/db.js';
+import { getProjectMember } from '$lib/server/permissions.js';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) throw error(401);
 
 	const projectId = params.projectId;
+
+	const project = await db.project.findUnique({
+		where: { id: projectId },
+		include: { workspace: true }
+	});
+	if (!project) throw error(404);
+	await getProjectMember(locals.user.id, project.workspace.slug, project.slug);
 
 	const stream = new ReadableStream({
 		start(controller) {
