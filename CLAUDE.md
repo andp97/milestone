@@ -19,6 +19,24 @@ pnpm test:e2e:ui      # Run Playwright tests with UI
 
 Always use **pnpm**, not npm.
 
+## Commit style
+
+Every commit message **must** follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+```
+<type>(optional scope): <short description>
+
+[optional body]
+```
+
+Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`.
+
+Examples:
+- `feat(tasks): add due date field to task creation form`
+- `fix(api): return 403 when viewer tries to post a comment`
+- `test(e2e): add viewer permission tests for board and task detail`
+- `chore(deps): bump pg from 8.19.0 to 8.20.0`
+
 After editing `prisma/schema.prisma`, run `pnpm exec prisma migrate dev --name <description>` to create and apply a migration.
 
 ## Architecture
