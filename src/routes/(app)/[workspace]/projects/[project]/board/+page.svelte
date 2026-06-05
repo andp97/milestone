@@ -10,21 +10,25 @@
 	let tasks = $state(data.tasks);
 	$effect(() => { tasks = data.tasks; });
 
+	const canEdit = $derived(data.projectRole === 'ADMIN' || data.projectRole === 'EDITOR');
+
 	let showCreateDialog = $state(false);
 	let createStatus = $state('BACKLOG');
 	let creating = $state(false);
 
 	async function handleMove(taskId: string, newStatus: string, newPosition: number) {
 		// Optimistic update
+		const previous = tasks;
 		tasks = tasks.map((t) =>
 			t.id === taskId ? { ...t, status: newStatus as typeof t.status, position: newPosition } : t
 		);
 
-		await fetch(`/api/tasks/${taskId}`, {
+		const res = await fetch(`/api/tasks/${taskId}`, {
 			method: 'PATCH',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ status: newStatus, position: newPosition })
 		});
+		if (!res.ok) tasks = previous;
 	}
 
 	function handleCreateOpen(status: string) {
@@ -76,6 +80,7 @@
 	{tasks}
 	workspaceSlug={data.workspace.slug}
 	projectSlug={data.project.slug}
+	{canEdit}
 	onmove={handleMove}
 	oncreate={handleCreateOpen}
 />

@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
 import { db } from '$lib/server/db.js';
-import { WorkspaceRole } from '$lib/prisma';
+import { getProjectMember, canEditProject } from '$lib/server/permissions.js';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) throw error(401);
@@ -11,17 +11,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	if (!projectId || !title) throw error(400, 'projectId and title required');
 
-	// Verify membership
-	const member = await db.projectMember.findFirst({
-		where: { projectId, userId: locals.user.id }
+	const project = await db.project.findUnique({
+		where: { id: projectId },
+		include: { workspace: true }
 	});
-	// Also check workspace admin
-	const project = await db.project.findUnique({ where: { id: projectId }, include: { workspace: { include: { members: { where: { userId: locals.user.id } } } } } });
 	if (!project) throw error(404);
-	const wsMember = project.workspace.members[0];
-	if (!member && !(wsMember && (wsMember.role === WorkspaceRole.OWNER || wsMember.role === WorkspaceRole.ADMIN))) {
-		throw error(403);
-	}
+	const { role } = await getProjectMember(locals.user.id, project.workspace.slug, project.slug);
+	if (!canEditProject(role)) throw error(403);
 
 	// Get max position for this status
 	const lastTask = await db.task.findFirst({

@@ -39,6 +39,7 @@
 			comments={data.task.comments}
 			userId={data.user.id}
 			members={data.members}
+			{canEdit}
 		/>
 	</TaskDetailPanel>
 </div>

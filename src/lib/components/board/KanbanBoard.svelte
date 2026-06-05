@@ -17,11 +17,12 @@
 		tasks: TaskData[];
 		workspaceSlug: string;
 		projectSlug: string;
+		canEdit: boolean;
 		onmove: (taskId: string, newStatus: string, newPosition: number) => void;
 		oncreate: (status: string) => void;
 	}
 
-	let { tasks, workspaceSlug, projectSlug, onmove, oncreate }: Props = $props();
+	let { tasks, workspaceSlug, projectSlug, canEdit, onmove, oncreate }: Props = $props();
 
 	let columns = $derived(
 		TASK_STATUS_ORDER.map((status) => ({
@@ -44,6 +45,7 @@
 			tasks={column.tasks}
 			{workspaceSlug}
 			{projectSlug}
+			{canEdit}
 			{onmove}
 			oncreate={() => oncreate(column.status)}
 		/>

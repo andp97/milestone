@@ -36,6 +36,10 @@ export const actions: Actions = {
 			return fail(400, { error: 'Invitation expired' });
 		}
 
+		if (locals.user.email !== invitation.email) {
+			return fail(403, { error: 'This invitation was sent to a different email address.' });
+		}
+
 		// Add to project
 		await db.projectMember.upsert({
 			where: { userId_projectId: { userId: locals.user.id, projectId: invitation.projectId } },

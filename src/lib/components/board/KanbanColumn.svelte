@@ -21,11 +21,12 @@
 		tasks: TaskData[];
 		workspaceSlug: string;
 		projectSlug: string;
+		canEdit: boolean;
 		onmove: (taskId: string, newStatus: string, newPosition: number) => void;
 		oncreate: () => void;
 	}
 
-	let { status, label, color, tasks, workspaceSlug, projectSlug, onmove, oncreate }: Props = $props();
+	let { status, label, color, tasks, workspaceSlug, projectSlug, canEdit, onmove, oncreate }: Props = $props();
 
 	let items = $state<TaskData[]>([]);
 	$effect(() => {
@@ -62,6 +63,7 @@
 			<span class="text-sm font-medium text-gray-300">{label}</span>
 			<span class="text-xs text-gray-500">{items.length}</span>
 		</div>
+		{#if canEdit}
 		<button
 			class="p-0.5 rounded hover:bg-gray-800 text-gray-500 hover:text-gray-300"
 			aria-label="Add task to {label}"
@@ -71,11 +73,12 @@
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
 			</svg>
 		</button>
+		{/if}
 	</div>
 
 	<div
 		class="flex-1 overflow-y-auto p-2 space-y-2 min-h-[100px]"
-		use:dndzone={{ items, flipDurationMs: 200, dropTargetStyle: {} }}
+		use:dndzone={{ items, flipDurationMs: 200, dropTargetStyle: {}, dragDisabled: !canEdit }}
 		onconsider={handleConsider}
 		onfinalize={handleFinalize}
 	>
