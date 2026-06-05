@@ -25,6 +25,14 @@ export default defineConfig({
 		command: isCI ? 'node build' : 'pnpm dev',
 		url: 'http://localhost:5173',
 		reuseExistingServer: !isCI,
-		timeout: 60000
+		timeout: 60000,
+		// Turnstile is opt-in; pin it OFF for the suite so the auth/register tests
+		// stay deterministic and never depend on a local .env that enables it.
+		// (Has no effect when an already-running dev server is reused.)
+		env: {
+			...process.env,
+			PUBLIC_TURNSTILE_SITE_KEY: '',
+			TURNSTILE_SECRET_KEY: ''
+		}
 	}
 });
