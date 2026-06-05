@@ -46,7 +46,7 @@ A self-hosted project management tool. Track tasks, milestones, and time across 
 ### 1. Start backing services
 
 ```bash
-docker compose -f docker/docker-compose.yml up db mailpit -d
+docker compose -f docker-compose.yml up db mailpit -d
 ```
 
 This starts PostgreSQL on port 5432 and [Mailpit](https://mailpit.axllent.org/) (SMTP on 1025, web UI on 8025).
@@ -80,7 +80,7 @@ App is at `http://localhost:5173`. Outgoing emails are caught by Mailpit at `htt
 ## Running with Docker Compose (all-in-one)
 
 ```bash
-docker compose -f docker/docker-compose.yml up --build
+docker compose -f docker-compose.yml up --build
 ```
 
 App runs at `http://localhost:3000`. Migrations are applied automatically on container start.
@@ -92,7 +92,7 @@ App runs at `http://localhost:3000`. Migrations are applied automatically on con
 Copy `.env.prod.example` to `.env.prod` and fill in your values, then:
 
 ```bash
-docker compose -f docker/docker-compose.prod.yml up -d
+docker compose -f docker-compose.prod.yml up -d
 ```
 
 Key environment variables:
