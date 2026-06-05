@@ -39,3 +39,15 @@
     @apply bg-gray-950 text-gray-100 antialiased;
   }
 }
+
+/* Prevent iOS Safari from zooming in when a form field gains focus.
+   Mobile Safari auto-zooms whenever a control's font-size is below 16px.
+   Kept unlayered so it overrides Tailwind text-* utilities (e.g. text-sm),
+   and scoped to touch devices so desktop sizing is unaffected. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
