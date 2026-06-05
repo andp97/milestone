@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Input from '$lib/components/ui/Input.svelte';
+	import Turnstile from '$lib/components/ui/Turnstile.svelte';
 
 	let { form } = $props();
 	let loading = $state(false);
@@ -37,6 +38,8 @@
 				{/if}
 
 				<Input label="Email" name="email" type="email" required autocomplete="email" autofocus />
+
+				<Turnstile theme="dark" />
 
 				<Button type="submit" class="w-full" {loading}>Send reset link</Button>
 			</form>
