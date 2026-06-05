@@ -1,6 +1,17 @@
-# MileStone 🥌
+<p align="center">
+  <img src="./static/og.png" alt="MileStone — Hit every milestone." width="640" />
+</p>
 
-> Hit every milestone.
+<h1 align="center">MileStone 🥌</h1>
+
+<p align="center"><em>Hit every milestone.</em></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/SvelteKit-Svelte%205-ff3e00.svg" alt="SvelteKit + Svelte 5" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Prisma-4169e1.svg" alt="PostgreSQL + Prisma" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-v4-38bdf8.svg" alt="Tailwind CSS v4" />
+</p>
 
 A self-hosted project management tool. Track tasks, milestones, and time across projects — with a public shareable board and real-time updates.
 
@@ -118,3 +129,9 @@ GitHub Actions runs on every push and PR to `main`:
 - **docker-build** — validates the Dockerfile builds cleanly
 
 Dependabot keeps npm packages, Docker base images, and Action versions up to date (weekly, Monday).
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Andrea Pavone
