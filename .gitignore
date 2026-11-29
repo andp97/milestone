@@ -26,3 +26,6 @@ vite.config.ts.timestamp-*
 test-results/
 playwright-report/
 .idea/
+
+# Rust TUI
+/tui/target/
