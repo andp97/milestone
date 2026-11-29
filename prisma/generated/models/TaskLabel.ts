@@ -144,7 +144,7 @@ export type TaskLabelGroupByOutputType = {
   _max: TaskLabelMaxAggregateOutputType | null
 }
 
-type GetTaskLabelGroupByPayload<T extends TaskLabelGroupByArgs> = Prisma.PrismaPromise<
+export type GetTaskLabelGroupByPayload<T extends TaskLabelGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TaskLabelGroupByOutputType, T['by']> &
       {
@@ -1166,6 +1166,11 @@ export type TaskLabelFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Skip the first `n` TaskLabels.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of TaskLabels.
+   */
   distinct?: Prisma.TaskLabelScalarFieldEnum | Prisma.TaskLabelScalarFieldEnum[]
 }
 

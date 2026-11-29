@@ -158,7 +158,7 @@ export type StatusChangeGroupByOutputType = {
   _max: StatusChangeMaxAggregateOutputType | null
 }
 
-type GetStatusChangeGroupByPayload<T extends StatusChangeGroupByArgs> = Prisma.PrismaPromise<
+export type GetStatusChangeGroupByPayload<T extends StatusChangeGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<StatusChangeGroupByOutputType, T['by']> &
       {
@@ -1122,6 +1122,11 @@ export type StatusChangeFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Skip the first `n` StatusChanges.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of StatusChanges.
+   */
   distinct?: Prisma.StatusChangeScalarFieldEnum | Prisma.StatusChangeScalarFieldEnum[]
 }
 
