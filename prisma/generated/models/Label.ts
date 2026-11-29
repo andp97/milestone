@@ -158,7 +158,7 @@ export type LabelGroupByOutputType = {
   _max: LabelMaxAggregateOutputType | null
 }
 
-type GetLabelGroupByPayload<T extends LabelGroupByArgs> = Prisma.PrismaPromise<
+export type GetLabelGroupByPayload<T extends LabelGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<LabelGroupByOutputType, T['by']> &
       {
@@ -1241,6 +1241,11 @@ export type LabelFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Skip the first `n` Labels.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Labels.
+   */
   distinct?: Prisma.LabelScalarFieldEnum | Prisma.LabelScalarFieldEnum[]
 }
 
