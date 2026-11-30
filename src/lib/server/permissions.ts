@@ -1,6 +1,6 @@
 import { db } from './db.js';
 import { error } from '@sveltejs/kit';
-import { WorkspaceRole, ProjectRole } from '$lib/prisma';
+import { WorkspaceRole, ProjectRole } from '#lib/prisma.js';
 
 export async function requireAuth(locals: App.Locals) {
 	if (!locals.user) throw error(401, 'Not authenticated');

@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types.js';
-import { requireAuth, getProjectMember } from '$lib/server/permissions.js';
-import { db } from '$lib/server/db.js';
+import { requireAuth, getProjectMember } from '#lib/server/permissions.js';
+import { db } from '#lib/server/db.js';
 
 export const load: LayoutServerLoad = async ({ params, locals }) => {
 	const user = await requireAuth(locals);

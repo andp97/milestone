@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { STATUS_COLORS, TASK_STATUS_LABELS } from '$lib/utils/constants.js';
+	import { STATUS_COLORS, TASK_STATUS_LABELS } from '#lib/utils/constants.js';
 
 	interface Props {
 		status: string;

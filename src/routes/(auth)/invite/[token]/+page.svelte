@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
 	import type { PageData } from './$types.js';
 
 	let { data, form }: { data: PageData; form: { error: string; name?: string } | null } = $props();
@@ -39,7 +39,7 @@
 					Create an account for <strong class="text-gray-200">{data.invitation.email}</strong>
 				</p>
 				<form method="POST" action="?/register" use:enhance class="space-y-4">
-					<Input label="Name" name="name" required value={form?.name ?? ''} />
+					<Input label="Name" name="name" required {...form?.name ? { value: form.name } : {}} />
 					<Input label="Password" name="password" type="password" required placeholder="At least 8 characters" />
 					<Button type="submit" class="w-full">Create Account & Join</Button>
 				</form>

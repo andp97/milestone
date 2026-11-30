@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { page } from '$app/stores';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import { formatDate } from '$lib/utils/dates.js';
+	import { page } from '$app/state';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import { formatDate } from '#lib/utils/dates.js';
 
 	let { data, form } = $props();
 
 	const isAdmin = $derived(data.projectRole === 'ADMIN');
 	const publicUrl = $derived(
-		data.project.publicSlug ? `${$page.url.origin}/public/${data.project.publicSlug}` : null
+		data.project.publicSlug ? `${page.url.origin}/public/${data.project.publicSlug}` : null
 	);
 
 	let copied = $state(false);

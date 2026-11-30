@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
-import { db } from '$lib/server/db.js';
-import { hashPassword, createSession } from '$lib/server/auth.js';
+import { db } from '#lib/server/db.js';
+import { hashPassword, createSession } from '#lib/server/auth.js';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const invitation = await db.invitation.findUnique({

@@ -1,4 +1,4 @@
-import type { User } from '$lib/prisma';
+import type { User } from '#lib/prisma.js';
 
 declare global {
 	namespace App {

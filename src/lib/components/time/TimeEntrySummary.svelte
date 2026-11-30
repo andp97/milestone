@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import { formatDuration, formatDate } from '$lib/utils/dates.js';
-	import { invalidateAll } from '$app/navigation';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import { formatDuration, formatDate } from '#lib/utils/dates.js';
+	import { refreshAll } from '$app/navigation';
 
 	interface TimeEntry {
 		id: string;
@@ -50,14 +50,14 @@
 		});
 		editingId = null;
 		saving = false;
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	async function deleteEntry(id: string) {
 		deletingId = id;
 		await fetch(`/api/time/${id}`, { method: 'DELETE' });
 		deletingId = null;
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 

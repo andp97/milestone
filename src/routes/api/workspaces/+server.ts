@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
-import { db } from '$lib/server/db.js';
+import { db } from '#lib/server/db.js';
 
 // GET /api/workspaces — list workspaces for the current user
 export const GET: RequestHandler = async ({ locals }) => {

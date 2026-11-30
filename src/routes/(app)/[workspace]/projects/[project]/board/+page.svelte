@@ -1,9 +1,9 @@
 <script lang="ts">
-	import KanbanBoard from '$lib/components/board/KanbanBoard.svelte';
-	import Dialog from '$lib/components/ui/Dialog.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import { invalidateAll } from '$app/navigation';
+	import KanbanBoard from '#lib/components/board/KanbanBoard.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import { refreshAll } from '$app/navigation';
 
 	let { data } = $props();
 
@@ -64,7 +64,7 @@
 
 		if (res.ok) {
 			showCreateDialog = false;
-			await invalidateAll();
+			await refreshAll();
 		}
 		creating = false;
 	}

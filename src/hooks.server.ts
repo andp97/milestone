@@ -1,5 +1,5 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit';
-import { validateSession } from '$lib/server/auth.js';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { validateSession } from '#lib/server/auth.js';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const sessionId = event.cookies.get('session_id');
@@ -29,6 +29,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	return resolve(event);
 };
 
-export const handleError: HandleServerError = ({ error, event }) => {
+export const handleError: HandleServerError = ({ error, event, kind }) => {
+	// SvelteKit 3 also calls this hook for expected HTTP errors. Log only unexpected ones.
+	if (kind !== 'unknown') return;
 	console.error(`[server error] ${event.request.method} ${event.url.pathname}`, error);
 };

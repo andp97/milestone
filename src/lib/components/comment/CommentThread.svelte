@@ -1,10 +1,10 @@
 <script lang="ts">
 	import CommentEditor from './CommentEditor.svelte';
 	import Reaction from './Reaction.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import { renderMarkdown } from '$lib/utils/markdown.js';
-	import { formatRelative } from '$lib/utils/dates.js';
-	import { invalidateAll } from '$app/navigation';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import { renderMarkdown } from '#lib/utils/markdown.js';
+	import { formatRelative } from '#lib/utils/dates.js';
+	import { refreshAll } from '$app/navigation';
 
 	interface Props {
 		taskId: string;
@@ -27,7 +27,7 @@
 			body: JSON.stringify({ taskId, content, parentId })
 		});
 		replyingTo = null;
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	async function toggleReaction(commentId: string, emoji: string) {
@@ -36,7 +36,7 @@
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ emoji })
 		});
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	function groupReactions(reactions: any[]) {

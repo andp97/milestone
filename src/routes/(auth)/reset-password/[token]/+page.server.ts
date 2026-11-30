@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { db } from '$lib/server/db.js';
-import { hashPassword, deleteUserSessions, createSession } from '$lib/server/auth.js';
+import { db } from '#lib/server/db.js';
+import { hashPassword, deleteUserSessions, createSession } from '#lib/server/auth.js';
 import type { Actions, PageServerLoad } from './$types.js';
 
 export const load: PageServerLoad = async ({ params }) => {

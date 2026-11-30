@@ -1,7 +1,7 @@
 <script lang="ts">
-	import TaskCard from '$lib/components/task/TaskCard.svelte';
-	import MilestoneCard from '$lib/components/milestone/MilestoneCard.svelte';
-	import { TASK_STATUS_ORDER, TASK_STATUS_LABELS, STATUS_COLORS } from '$lib/utils/constants.js';
+	import TaskCard from '#lib/components/task/TaskCard.svelte';
+	import MilestoneCard from '#lib/components/milestone/MilestoneCard.svelte';
+	import { TASK_STATUS_ORDER, TASK_STATUS_LABELS, STATUS_COLORS } from '#lib/utils/constants.js';
 
 	let { data } = $props();
 

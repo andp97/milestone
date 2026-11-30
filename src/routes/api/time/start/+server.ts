@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
-import { db } from '$lib/server/db.js';
-import { getProjectMember, canEditProject } from '$lib/server/permissions.js';
+import { db } from '#lib/server/db.js';
+import { getProjectMember, canEditProject } from '#lib/server/permissions.js';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) throw error(401);

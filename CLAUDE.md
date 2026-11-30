@@ -98,7 +98,7 @@ Every new feature or bug fix **must** include a Playwright e2e test in `e2e/`. T
 
 **Svelte 5 runes** — Use `$props()`, `$state()`, `$derived()`, `$effect()`. Use `{@render children()}` not `<slot />`. Always type props with an `interface Props {}` block.
 
-**Import extensions** — Use `.js` extensions in server-side TS imports (e.g., `import { db } from './db.js'`). SvelteKit path alias `$lib` maps to `src/lib`.
+**Import extensions** — Use `.js` extensions in server-side TS imports (e.g., `import { db } from './db.js'`). The `#lib` subpath import maps to `src/lib` (`#lib/*` in `package.json`).
 
 **Server-only code** — Anything in `src/lib/server/` is automatically excluded from the client bundle. Never import server modules (db, auth, email) outside of `+page.server.ts`, `+layout.server.ts`, or `+server.ts` files.
 
@@ -111,7 +111,7 @@ Every new feature or bug fix **must** include a Playwright e2e test in `e2e/`. T
 `.github/workflows/ci.yml` runs on every push and PR to `main`:
 - **typecheck** — `pnpm prisma generate` + `pnpm check`
 - **e2e** — PostgreSQL service container + `pnpm test:e2e`
-- **docker-build** — builds `docker/Dockerfile` with GHA layer cache (no push)
+- **docker-build** — builds the root `Dockerfile` with GHA layer cache (no push)
 
 `.github/dependabot.yml` runs weekly on Monday for `npm` (grouped by svelte/prisma/tailwind), `docker` (`/docker`), and `github-actions`.
 
@@ -123,4 +123,4 @@ Copy `.env.example` to `.env`. Key vars:
 - `BASE_URL` — Used in email links (e.g., `http://localhost:5173`)
 - `SMTP_HOST/PORT/USER/PASS/FROM` — Nodemailer config
 
-For local dev, `docker compose -f docker/docker-compose.yml up` starts PostgreSQL (port 5432) and Mailpit (SMTP on 1025, web UI on 8025). A production template is in `.env.prod.example`.
+For local dev, `docker compose -f docker-compose.yml up` starts PostgreSQL (port 5432) and Mailpit (SMTP on 1025, web UI on 8025). A production template is in `.env.prod.example`.

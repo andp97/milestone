@@ -1,9 +1,9 @@
-import { PrismaClient } from '$lib/prisma';
+import { PrismaClient } from '#lib/prisma.js';
 import { PrismaPg } from "@prisma/adapter-pg";
-import { env } from '$env/dynamic/private';
+import { DATABASE_URL } from '$app/env/private';
 import pg from 'pg';
 
-const pool = new pg.Pool({ connectionString: env.DATABASE_URL });
+const pool = new pg.Pool({ connectionString: DATABASE_URL });
 const adapter = new PrismaPg(pool);
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
