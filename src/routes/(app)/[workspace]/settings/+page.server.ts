@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
-import { db } from '$lib/server/db.js';
-import { requireAuth, getWorkspaceMember, canAdminWorkspace } from '$lib/server/permissions.js';
+import { db } from '#lib/server/db.js';
+import { requireAuth, getWorkspaceMember, canAdminWorkspace } from '#lib/server/permissions.js';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const user = await requireAuth(locals);

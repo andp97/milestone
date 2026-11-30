@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 
 	interface Props {
 		user: { id: string; name: string; email: string; avatar: string | null };

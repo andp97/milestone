@@ -1,7 +1,7 @@
 <script lang="ts">
-	import TaskDetailPanel from '$lib/components/task/TaskDetailPanel.svelte';
-	import CommentThread from '$lib/components/comment/CommentThread.svelte';
-	import { invalidateAll } from '$app/navigation';
+	import TaskDetailPanel from '#lib/components/task/TaskDetailPanel.svelte';
+	import CommentThread from '#lib/components/comment/CommentThread.svelte';
+	import { refreshAll } from '$app/navigation';
 
 	let { data } = $props();
 
@@ -13,7 +13,7 @@
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ [field]: value })
 		});
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 

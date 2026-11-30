@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
-import { db } from '$lib/server/db.js';
-import { requireAuth, getWorkspaceMember } from '$lib/server/permissions.js';
-import { slugify, toIdentifier } from '$lib/utils/slugify.js';
-import { ProjectRole, Prisma } from '$lib/prisma';
+import { db } from '#lib/server/db.js';
+import { requireAuth, getWorkspaceMember } from '#lib/server/permissions.js';
+import { slugify, toIdentifier } from '#lib/utils/slugify.js';
+import { ProjectRole, Prisma } from '#lib/prisma.js';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const user = await requireAuth(locals);

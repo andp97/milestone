@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types.js';
-import { db } from '$lib/server/db.js';
-import { requireAuth, getProjectMember } from '$lib/server/permissions.js';
-import { ProjectRole } from '$lib/prisma';
+import { db } from '#lib/server/db.js';
+import { requireAuth, getProjectMember } from '#lib/server/permissions.js';
+import { ProjectRole } from '#lib/prisma.js';
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { project } = await parent();

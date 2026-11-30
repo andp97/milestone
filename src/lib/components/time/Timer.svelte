@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { timer, elapsed, startTimer, stopTimer, loadActiveTimer } from '$lib/stores/timer.js';
-	import { formatDuration } from '$lib/utils/dates.js';
+	import { timer, elapsed, startTimer, stopTimer, loadActiveTimer } from '#lib/stores/timer.js';
+	import { formatDuration } from '#lib/utils/dates.js';
 	import { onMount } from 'svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 
 	interface Props {
 		taskId?: string;

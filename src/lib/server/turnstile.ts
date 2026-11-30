@@ -1,10 +1,10 @@
-import { env } from '$env/dynamic/private';
+import { TURNSTILE_SECRET_KEY } from '$app/env/private';
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 /** Turnstile enforcement is active only when a secret key is configured (opt-in). */
 export function turnstileEnabled(): boolean {
-	return !!env.TURNSTILE_SECRET_KEY;
+	return !!TURNSTILE_SECRET_KEY;
 }
 
 /**
@@ -19,7 +19,7 @@ export async function verifyTurnstile(
 	token: string | undefined | null,
 	remoteip?: string
 ): Promise<boolean> {
-	const secret = env.TURNSTILE_SECRET_KEY;
+	const secret = TURNSTILE_SECRET_KEY;
 	if (!secret) return true; // not configured → skip verification
 	if (!token) return false; // configured but no token → reject (no network needed)
 

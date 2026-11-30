@@ -1,8 +1,8 @@
 import type { RequestHandler } from './$types.js';
-import { subscribe } from '$lib/server/sse.js';
+import { subscribe } from '#lib/server/sse.js';
 import { error } from '@sveltejs/kit';
-import { db } from '$lib/server/db.js';
-import { getProjectMember } from '$lib/server/permissions.js';
+import { db } from '#lib/server/db.js';
+import { getProjectMember } from '#lib/server/permissions.js';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) throw error(401);

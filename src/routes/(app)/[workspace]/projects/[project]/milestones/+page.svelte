@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import MilestoneCard from '$lib/components/milestone/MilestoneCard.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Dialog from '$lib/components/ui/Dialog.svelte';
+	import MilestoneCard from '#lib/components/milestone/MilestoneCard.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Dialog from '#lib/components/ui/Dialog.svelte';
 
 	let { data, form } = $props();
 	let showCreate = $state(false);

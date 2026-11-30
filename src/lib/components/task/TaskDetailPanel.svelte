@@ -2,13 +2,13 @@
 	import type { Snippet } from 'svelte';
 	import StatusBadge from './StatusBadge.svelte';
 	import PriorityIcon from './PriorityIcon.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Timer from '$lib/components/time/Timer.svelte';
-	import TimeEntryForm from '$lib/components/time/TimeEntryForm.svelte';
-	import TimeEntrySummary from '$lib/components/time/TimeEntrySummary.svelte';
-	import { TASK_STATUS_LABELS, TASK_PRIORITY_LABELS } from '$lib/utils/constants.js';
-	import { formatDate, formatDuration } from '$lib/utils/dates.js';
-	import { renderMarkdown } from '$lib/utils/markdown.js';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Timer from '#lib/components/time/Timer.svelte';
+	import TimeEntryForm from '#lib/components/time/TimeEntryForm.svelte';
+	import TimeEntrySummary from '#lib/components/time/TimeEntrySummary.svelte';
+	import { TASK_STATUS_LABELS, TASK_PRIORITY_LABELS } from '#lib/utils/constants.js';
+	import { formatDate, formatDuration } from '#lib/utils/dates.js';
+	import { renderMarkdown } from '#lib/utils/markdown.js';
 
 	interface Props {
 		task: any;

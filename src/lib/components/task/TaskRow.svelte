@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import StatusBadge from './StatusBadge.svelte';
 	import PriorityIcon from './PriorityIcon.svelte';
-	import { formatDate } from '$lib/utils/dates.js';
+	import { formatDate } from '#lib/utils/dates.js';
 
 	interface TaskData {
 		id: string;

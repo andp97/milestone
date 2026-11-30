@@ -1,6 +1,6 @@
 <script lang="ts">
 	import KanbanColumn from './KanbanColumn.svelte';
-	import { TASK_STATUS_ORDER, TASK_STATUS_LABELS, STATUS_COLORS } from '$lib/utils/constants.js';
+	import { TASK_STATUS_ORDER, TASK_STATUS_LABELS, STATUS_COLORS } from '#lib/utils/constants.js';
 
 	interface TaskData {
 		id: string;

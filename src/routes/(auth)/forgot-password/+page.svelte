@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Turnstile from '$lib/components/ui/Turnstile.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Turnstile from '#lib/components/ui/Turnstile.svelte';
 
 	let { form } = $props();
 	let loading = $state(false);

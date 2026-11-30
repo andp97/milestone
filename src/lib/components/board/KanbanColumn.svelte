@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { dndzone } from 'svelte-dnd-action';
-	import TaskCard from '$lib/components/task/TaskCard.svelte';
+	import TaskCard from '#lib/components/task/TaskCard.svelte';
 	import { flip } from 'svelte/animate';
 
 	interface TaskData {

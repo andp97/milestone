@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
 import { nanoid } from 'nanoid';
-import { db } from '$lib/server/db.js';
-import { sendPasswordResetEmail } from '$lib/server/email.js';
-import { verifyTurnstile } from '$lib/server/turnstile.js';
+import { db } from '#lib/server/db.js';
+import { sendPasswordResetEmail } from '#lib/server/email.js';
+import { verifyTurnstile } from '#lib/server/turnstile.js';
 import type { Actions } from './$types.js';
 
 export const actions: Actions = {

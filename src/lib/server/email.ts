@@ -1,19 +1,27 @@
 import nodemailer from 'nodemailer';
-import { env } from '$env/dynamic/private';
+import {
+	BASE_URL,
+	SMTP_FROM,
+	SMTP_HOST,
+	SMTP_PASS,
+	SMTP_PORT,
+	SMTP_SECURE,
+	SMTP_USER
+} from '$app/env/private';
 
-const port = parseInt(env.SMTP_PORT || '1025');
-const secure = env.SMTP_SECURE === 'true' || port === 465;
+const port = parseInt(SMTP_PORT || '1025');
+const secure = SMTP_SECURE === 'true' || port === 465;
 
 const transporter = nodemailer.createTransport({
-	host: env.SMTP_HOST || 'localhost',
+	host: SMTP_HOST || 'localhost',
 	port,
 	secure,
-	auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined
+	auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined
 });
 
 export async function sendEmail(to: string, subject: string, html: string) {
 	await transporter.sendMail({
-		from: env.SMTP_FROM || 'noreply@milestone.local',
+		from: SMTP_FROM || 'noreply@milestone.local',
 		to,
 		subject,
 		html
@@ -55,7 +63,7 @@ function button(url: string, label: string): string {
 }
 
 export async function sendPasswordResetEmail(email: string, token: string) {
-	const url = `${env.BASE_URL}/reset-password/${token}`;
+	const url = `${BASE_URL}/reset-password/${token}`;
 	await sendEmail(
 		email,
 		'Reset your MileStone password',
@@ -69,7 +77,7 @@ export async function sendPasswordResetEmail(email: string, token: string) {
 }
 
 export async function sendInvitationEmail(email: string, inviterName: string, projectName: string, token: string) {
-	const url = `${env.BASE_URL}/invite/${token}`;
+	const url = `${BASE_URL}/invite/${token}`;
 	await sendEmail(
 		email,
 		`You've been invited to ${projectName}`,

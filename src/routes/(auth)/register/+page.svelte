@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Turnstile from '$lib/components/ui/Turnstile.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Turnstile from '#lib/components/ui/Turnstile.svelte';
 
 	let { form } = $props();
 	let loading = $state(false);
@@ -31,8 +31,8 @@
 				</div>
 			{/if}
 
-			<Input label="Name" name="name" type="text" required autocomplete="name" value={form?.name ?? ''} autofocus />
-			<Input label="Email" name="email" type="email" required autocomplete="email" value={form?.email ?? ''} />
+			<Input label="Name" name="name" type="text" required autocomplete="name" {...form?.name ? { value: form.name } : {}} autofocus />
+			<Input label="Email" name="email" type="email" required autocomplete="email" {...form?.email ? { value: form.email } : {}} />
 			<Input label="Password" name="password" type="password" required autocomplete="new-password" placeholder="At least 8 characters" />
 
 			<Turnstile theme="dark" />

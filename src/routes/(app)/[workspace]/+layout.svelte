@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import Sidebar from '$lib/components/layout/Sidebar.svelte';
-	import CommandPalette from '$lib/components/layout/CommandPalette.svelte';
-	import KeyboardShortcuts from '$lib/components/ui/KeyboardShortcuts.svelte';
-	import Timer from '$lib/components/time/Timer.svelte';
+	import Sidebar from '#lib/components/layout/Sidebar.svelte';
+	import CommandPalette from '#lib/components/layout/CommandPalette.svelte';
+	import KeyboardShortcuts from '#lib/components/ui/KeyboardShortcuts.svelte';
+	import Timer from '#lib/components/time/Timer.svelte';
 
 	let { data, children } = $props();
 	let collapsed = $state(false);

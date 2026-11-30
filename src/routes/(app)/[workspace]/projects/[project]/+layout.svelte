@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import Topbar from '$lib/components/layout/Topbar.svelte';
+	import { page } from '$app/state';
+	import Topbar from '#lib/components/layout/Topbar.svelte';
 
 	let { data, children } = $props();
 
 	let activeView = $derived.by(() => {
-		const path = $page.url.pathname;
+		const path = page.url.pathname;
 		if (path.includes('/settings')) return 'settings' as const;
 		if (path.includes('/milestones')) return 'milestones' as const;
 		if (path.includes('/list')) return 'list' as const;

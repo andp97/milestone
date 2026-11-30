@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import { formatDate } from '$lib/utils/dates.js';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import { formatDate } from '#lib/utils/dates.js';
 
 	interface Props {
 		milestone: {

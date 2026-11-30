@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types.js';
-import { db } from '$lib/server/db.js';
-import type { Prisma } from '$lib/prisma';
+import { db } from '#lib/server/db.js';
+import type { Prisma } from '#lib/prisma.js';
 
 export const load: PageServerLoad = async ({ parent, url }) => {
 	const { project } = await parent();

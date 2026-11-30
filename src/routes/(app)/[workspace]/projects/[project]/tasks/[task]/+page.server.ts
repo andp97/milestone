@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types.js';
-import { db } from '$lib/server/db.js';
+import { db } from '#lib/server/db.js';
 
 export const load: PageServerLoad = async ({ params, parent }) => {
 	const { project } = await parent();

@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types.js';
-import { db } from '$lib/server/db.js';
-import { getProjectMember } from '$lib/server/permissions.js';
+import { db } from '#lib/server/db.js';
+import { getProjectMember } from '#lib/server/permissions.js';
 
 // GET /api/projects/:slug/tasks?workspaceSlug=xxx
 export const GET: RequestHandler = async ({ params, request, locals }) => {

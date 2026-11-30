@@ -1,28 +1,28 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
-	import TaskRow from '$lib/components/task/TaskRow.svelte';
-	import Select from '$lib/components/ui/Select.svelte';
-	import { TASK_STATUS_LABELS, TASK_PRIORITY_LABELS } from '$lib/utils/constants.js';
+	import { page } from '$app/state';
+	import TaskRow from '#lib/components/task/TaskRow.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
+	import { TASK_STATUS_LABELS, TASK_PRIORITY_LABELS } from '#lib/utils/constants.js';
 
 	let { data } = $props();
 
 	function setFilter(key: string, value: string) {
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		if (value) url.searchParams.set(key, value);
 		else url.searchParams.delete(key);
-		goto(url.toString(), { replaceState: true, invalidateAll: true });
+		goto(url.toString(), { replace: true, refreshAll: true });
 	}
 
 	function setSort(col: string) {
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		if (data.filters.sort === col) {
 			url.searchParams.set('dir', data.filters.dir === 'asc' ? 'desc' : 'asc');
 		} else {
 			url.searchParams.set('sort', col);
 			url.searchParams.set('dir', 'asc');
 		}
-		goto(url.toString(), { replaceState: true, invalidateAll: true });
+		goto(url.toString(), { replace: true, refreshAll: true });
 	}
 
 	function sortDir(col: string): 'asc' | 'desc' | null {

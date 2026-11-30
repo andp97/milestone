@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 
 	interface Props {
 		/** Widget colour theme. */
@@ -9,7 +9,7 @@
 
 	let { theme = 'auto' }: Props = $props();
 
-	const siteKey = env.PUBLIC_TURNSTILE_SITE_KEY;
+	const siteKey = PUBLIC_TURNSTILE_SITE_KEY;
 	const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 	// Minimal shape of the global Turnstile API we use (explicit rendering).

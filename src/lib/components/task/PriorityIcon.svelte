@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PRIORITY_COLORS } from '$lib/utils/constants.js';
+	import { PRIORITY_COLORS } from '#lib/utils/constants.js';
 
 	interface Props {
 		priority: string;

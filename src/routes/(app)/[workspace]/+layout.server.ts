@@ -1,7 +1,7 @@
 import type { LayoutServerLoad } from './$types.js';
-import { requireAuth, getWorkspaceMember } from '$lib/server/permissions.js';
-import { db } from '$lib/server/db.js';
-import { WorkspaceRole } from '$lib/prisma';
+import { requireAuth, getWorkspaceMember } from '#lib/server/permissions.js';
+import { db } from '#lib/server/db.js';
+import { WorkspaceRole } from '#lib/prisma.js';
 
 export const load: LayoutServerLoad = async ({ params, locals }) => {
 	const user = await requireAuth(locals);

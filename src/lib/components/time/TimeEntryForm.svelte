@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 
 	interface Props {
 		taskId: string;
@@ -34,7 +34,7 @@
 
 		submitting = false;
 		onlogged?.();
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 

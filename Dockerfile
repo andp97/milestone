@@ -1,9 +1,11 @@
-FROM node:22-alpine AS base
-RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
+FROM node:26-alpine AS base
+# Node 26 images no longer ship Corepack. Install it so packageManager can pin pnpm.
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN npm install -g corepack@0.36.0 && corepack enable && corepack prepare pnpm@12.25.1 --activate
 
 FROM base AS deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY prisma ./prisma/
 RUN pnpm install --frozen-lockfile
 
